@@ -285,6 +285,19 @@
       },
       "is_watch": true,
       "source": "example activities/run/track/2025-12-14-09-47-42.fit"
+    },
+    "track__2026-11-10-06-05-10": {
+      "formats": {
+        "activity": "parquet",
+        "event": "parquet",
+        "file_id": "parquet",
+        "lap": "parquet",
+        "length": "parquet",
+        "record": "parquet",
+        "session": "parquet"
+      },
+      "is_watch": true,
+      "source": "example activities/run/track/2026-11-10-06-05-10.fit"
     }
   },
   "skipped": {},

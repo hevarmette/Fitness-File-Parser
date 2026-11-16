@@ -558,9 +558,14 @@ def get_dataframes(
     session_data = []
     length_data = []
     event_data = []
-    intensity = []
-    wsi = []
-    # just initially the intensity value for a lap. it may be present
+    # Lap intensity (warmup / active / rest / recovery / cooldown / interval) comes from
+    # the lap's own `intensity` field. When a lap lacks one but names a workout step
+    # (`wkt_step_index`), it falls back to that step's intensity, taken from the
+    # `workout_step` messages keyed by their `message_index`.
+    lap_intensity: list[str | None] = []
+    lap_step_index: list[int | None] = []
+    step_intensity: dict[int | None, str | None] = {}
+    # Whether any lap / workout_step carried an `intensity` field (else no column is added)
     has_intensity = False
     # Title of the structured workout the activity was based on (`workout.wkt_name`),
     # if any. Not a schema column, so it is attached to activity_df.attrs below.
@@ -595,13 +600,13 @@ def get_dataframes(
             if frame.name not in WANTED_MESSAGE_NAMES:
                 continue
 
-            # Capture intensity and workout step index if present
-            if frame.has_field("intensity"):
-                intensity.append(frame.get_value("intensity"))
+            if frame.name in ("lap", "workout_step") and frame.has_field("intensity"):
                 has_intensity = True
 
-            if frame.has_field("wkt_step_index"):
-                wsi.append(frame.get_value("wkt_step_index"))
+            if frame.name == "workout_step":
+                step_intensity[frame.get_value("message_index")] = frame.get_value(
+                    "intensity", fallback=None
+                )
 
             # Sort data into respective lists based on frame name
             if frame.name == "record":
@@ -614,6 +619,8 @@ def get_dataframes(
                 lap_obj = get_fit_lap_data(frame)
                 lap_obj["number"] = lap_no
                 lap_data.append(lap_obj)
+                lap_intensity.append(frame.get_value("intensity", fallback=None))
+                lap_step_index.append(frame.get_value("wkt_step_index", fallback=None))
                 lap_no += 1
 
             elif frame.name == "file_id":
@@ -667,39 +674,18 @@ def get_dataframes(
     # Build DataFrames
     lap_df = create_safe_df(lap_data, lap, "lap_df", activity_id)
 
-    # Handle intensity matching logic
-    # This block aligns intensity values with workout step indices (wsi)
+    # Label each lap with its intensity: the lap's own value, else the intensity of the
+    # workout step it belongs to, else None.
     if has_intensity:
-        filtered_list = [i for i in intensity if i is not None]
-        unique_wsi_vals = unique(wsi)
-
-        # If we have fewer intensity values than unique workout steps, pad with None
-        # Sometimes, a file will be missing the wu and cd intensities, so that's the use of padding
-        if len(filtered_list) < len(unique_wsi_vals):
-            result = list(filtered_list)
-            for idx, num in enumerate(unique_wsi_vals):
-                if isNan(num):
-                    unique_wsi_vals[idx] = None
-                    if idx < len(result):
-                        result.insert(idx, None)
-                    else:
-                        result.extend([None] * (idx - len(result) + 1))
-            filtered_list = result
-
-        # Map intensity values back to the full list based on WSI
-        paired = list(zip(unique_wsi_vals, filtered_list))
-        result_intensity = [word for number in wsi for num, word in paired if number == num]
-
-        # Assign to lap_df if lengths match, otherwise fill with None
-        if len(result_intensity) == len(lap_df):
-            lap_df["intensity"] = result_intensity
-        else:
-            lap_df["intensity"] = [None] * len(lap_df)
+        lap_df["intensity"] = [
+            own if own is not None else step_intensity.get(step)
+            for own, step in zip(lap_intensity, lap_step_index)
+        ]
 
     timer.lap(
         "lap df + intensity matching",
         laps=len(lap_df),
-        workout_step_indexes=len(wsi),
+        workout_steps=len(step_intensity),
     )
 
     # stop if activity df is failed
