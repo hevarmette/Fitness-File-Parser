@@ -307,6 +307,12 @@ if __name__ == "__main__":
         activity_df.loc[0, "adjusted_distance"] = session_df["total_distance"].sum()
         activity_df.loc[0, "adjusted_duration"] = session_df["total_timer_time"].sum()
         activity_df.loc[0, "activity_name"] = build_default_activity_name(session_df, activity_df)
+        # Feel / effort the user entered on the watch (None if skipped -> NULL in the DB).
+        # Only assigned when present so the columns stay absent otherwise.
+        if activity_df.attrs.get("workout_feel") is not None:
+            activity_df.loc[0, "workout_feel"] = activity_df.attrs["workout_feel"]
+        if activity_df.attrs.get("workout_rpe") is not None:
+            activity_df.loc[0, "effort"] = activity_df.attrs["workout_rpe"]
         timer.lap("activity name (may reverse geocode)")
 
         # ---------------------------

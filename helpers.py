@@ -565,6 +565,13 @@ def get_dataframes(
     # Title of the structured workout the activity was based on (`workout.wkt_name`),
     # if any. Not a schema column, so it is attached to activity_df.attrs below.
     workout_name: str | None = None
+    # Self-reported `workout_feel` (0-100 in steps of 25) and `workout_rpe` (perceived
+    # effort, 10-100 i.e. RPE x 10) the user can enter on the watch after an activity.
+    # They live on the `session` message and are None when the prompt was skipped.
+    # Same scales as Garmin Connect's directWorkoutFeel / directWorkoutRpe, so they
+    # map to `activity.workout_feel` / `activity.effort`. Exposed via activity_df.attrs.
+    workout_feel: int | None = None
+    workout_rpe: int | None = None
 
     # Diagnostics only (see timing_log.py): how many frames of each message name the
     # file holds, and per-stage durations, to tell whether a slow file is slow
@@ -632,6 +639,11 @@ def get_dataframes(
                 # Semicircle -> degree conversion for lat/long happens once,
                 # vectorized, in post-processing below (not per-frame here).
                 session_data.append(get_fit_other_data(session, frame))
+                # Multisport files have several sessions; keep the first value entered.
+                if workout_feel is None:
+                    workout_feel = frame.get_value("workout_feel", fallback=None)
+                if workout_rpe is None:
+                    workout_rpe = frame.get_value("workout_rpe", fallback=None)
 
             elif frame.name == "length":
                 length_data.append(get_fit_other_data(length, frame))
@@ -698,6 +710,8 @@ def get_dataframes(
     # Metadata only: DataFrame.attrs does not add a column, so the decoded
     # activity table and the SQL written from it are unchanged.
     activity_df.attrs["workout_name"] = workout_name
+    activity_df.attrs["workout_feel"] = workout_feel
+    activity_df.attrs["workout_rpe"] = workout_rpe
     record_df = create_safe_df(record_data, record, "record_df", activity_id=activity_id)
     file_id_df = create_safe_df(file_id_data, file_id, "file_id_df", activity_id=activity_id)
     session_df = create_safe_df(session_data, session, "session_df", activity_id=activity_id)
