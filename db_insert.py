@@ -80,7 +80,7 @@ def insert_activity(df: pd.DataFrame, conn: psycopg.Connection) -> int | None:
         if result:
             return int(result[0])
         # ON CONFLICT DO NOTHING → no row returned.
-        print("[DB INFO] activity insert skipped (conflict or no id returned).")
+        # print("[DB INFO] activity insert skipped (conflict or no id returned).")
         return None
     except psycopg.Error as e:
         print(f"[DB ERROR] Failed inserting into activity: {e}")

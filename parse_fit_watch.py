@@ -149,11 +149,6 @@ def db_insert_dataframe(
     """
     Inserts a DataFrame into Postgres using parameterized statements.
 
-    Values are bound via psycopg placeholders (executemany, or COPY for the
-    large ``record`` table), so NaN/NaT become SQL NULL and text is safe from
-    apostrophes / SQL-like content. The ``activity`` table preserves its
-    ``ON CONFLICT (activity_id) DO NOTHING`` / ``RETURNING activity_id`` behavior.
-
     Args:
         df (pd.DataFrame): The DataFrame to insert.
         table (str): The target SQL table name.
