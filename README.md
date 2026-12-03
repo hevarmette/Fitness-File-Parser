@@ -36,7 +36,7 @@ Run `schema_garmin_data.sql` to create the tables. The database must already exi
 ## Prerequisites
 
 - Python 3.10+
-- PostgreSQL database
+- PostgreSQL database software
 - `.fit` files from a Garmin device (watch export or Garmin Connect bulk export)
 
 ## Setup
@@ -72,7 +72,7 @@ psql -d your_database -f schema_garmin_data.sql
 For bulk exports from Garmin Connect where each activity has a `.fit` file and a corresponding `_summary.json` file:
 
 ```bash
-python3 parse_fit_garmin_connect.py
+python3 parse_fit_garmin_connect.py -c
 ```
 
 **Assumptions:**
@@ -80,10 +80,7 @@ python3 parse_fit_garmin_connect.py
 - Files are named `{timestamp}_{activity_id}.fit` (e.g. `2024-01-15T08.30.00_{id}.fit`)
 - A matching `{timestamp}_{activity_id}_summary.json` exists alongside each `.fit` file
 - Set `ONLY_WRITE_FILE = True` in the script to generate SQL files without a database connection
-- Pass `--check-existing` (or `-c`) to load any file whose `activity_id` does not yet exist in `activity` (instead of filtering by `after_date`):
-  ```bash
-  python3 parse_fit_garmin_connect.py --check-existing
-  ```
+- Pass `--check-existing` (or `-c`) to load any file whose `activity_id` does not yet exist in `activity` (instead of inserting activities after a certain date, `after_date`, which is the default):
 - Pass `--dry-run` (or `-n`) with or without `-c` to preview which files would be parsed or skipped without writing to the database:
   ```bash
   python3 parse_fit_garmin_connect.py -c -n
@@ -94,17 +91,14 @@ python3 parse_fit_garmin_connect.py
 For files exported directly from a watch via USB, or files with no summary .json file:
 
 ```bash
-python3 parse_fit_watch.py
+python3 parse_fit_watch.py -c
 ```
 
 **Assumptions:**
 
 - Files are named `YYYY-MM-DD-HH-MM-SS.fit`
 - Reverse geocoding calls OSM Nominatim with a 1-second delay per request (fair use policy)
-- Pass `--check-existing` (or `-c`) to check each file's `file_id` header (`serial_number`, `time_created`, `manufacturer`, `product`, `number`, `type`) against the `file_id` table in the database, skipping files already in the database and continuing to decode new files in a single pass:
-  ```bash
-  python3 parse_fit_watch.py --check-existing
-  ```
+- Pass `--check-existing` (or `-c`) to check each file's `file_id` header (`serial_number`, `time_created`, `manufacturer`, `product`, `number`, `type`) against the `file_id` table in the database, skipping files already in the database and continuing to decode new files in a single pass. No flag will query the max timestamp in the database and insert activities only after that timestamp.
 - Pass `--dry-run` (or `-n`) with or without `-c` to preview which files would be parsed or skipped without writing to the database (and without making reverse-geocoding network requests):
   ```bash
   python3 parse_fit_watch.py -c -n

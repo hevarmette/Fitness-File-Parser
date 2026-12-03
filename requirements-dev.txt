@@ -13,6 +13,7 @@ pyarrow==25.0.1
 
 # Formatter + linter (see pyproject.toml [tool.ruff])
 ruff==0.16.8
+pandas-stubs
 
 # Static type checker (see pyproject.toml [tool.mypy])
 mypy==2.3.1
