@@ -1,0 +1,585 @@
+2026-12-05 11:59:02,747 INFO    2026-08-03-06-17-33.fit | START
+2026-12-05 11:59:02,750 INFO    2026-08-03-06-17-33.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,750 INFO    2026-08-03-06-17-33.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,750 INFO    2026-08-02-07-39-53.fit | START
+2026-12-05 11:59:02,751 INFO    2026-08-02-07-39-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,751 INFO    2026-08-02-07-39-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,751 INFO    2026-08-01-11-18-44.fit | START
+2026-12-05 11:59:02,752 INFO    2026-08-01-11-18-44.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,752 INFO    2026-08-01-11-18-44.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,752 INFO    2026-08-01-10-44-32.fit | START
+2026-12-05 11:59:02,753 INFO    2026-08-01-10-44-32.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,753 INFO    2026-08-01-10-44-32.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,753 INFO    2026-08-01-10-07-24.fit | START
+2026-12-05 11:59:02,754 INFO    2026-08-01-10-07-24.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,754 INFO    2026-08-01-10-07-24.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,754 INFO    2026-07-31-17-00-48.fit | START
+2026-12-05 11:59:02,755 INFO    2026-07-31-17-00-48.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,755 INFO    2026-07-31-17-00-48.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,755 INFO    2026-07-31-06-48-03.fit | START
+2026-12-05 11:59:02,756 INFO    2026-07-31-06-48-03.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,756 INFO    2026-07-31-06-48-03.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,756 INFO    2026-07-30-06-27-48.fit | START
+2026-12-05 11:59:02,757 INFO    2026-07-30-06-27-48.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,757 INFO    2026-07-30-06-27-48.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,757 INFO    2026-07-29-06-39-11.fit | START
+2026-12-05 11:59:02,758 INFO    2026-07-29-06-39-11.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,758 INFO    2026-07-29-06-39-11.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,758 INFO    2026-07-28-06-15-08.fit | START
+2026-12-05 11:59:02,759 INFO    2026-07-28-06-15-08.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,759 INFO    2026-07-28-06-15-08.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,759 INFO    2026-07-27-06-34-09.fit | START
+2026-12-05 11:59:02,760 INFO    2026-07-27-06-34-09.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,760 INFO    2026-07-27-06-34-09.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,760 INFO    2026-07-26-07-02-12.fit | START
+2026-12-05 11:59:02,761 INFO    2026-07-26-07-02-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,761 INFO    2026-07-26-07-02-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,761 INFO    2026-07-25-07-23-46.fit | START
+2026-12-05 11:59:02,762 INFO    2026-07-25-07-23-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,762 INFO    2026-07-25-07-23-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,762 INFO    2026-08-04-06-12-13.fit | START
+2026-12-05 11:59:02,763 INFO    2026-08-04-06-12-13.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,763 INFO    2026-08-04-06-12-13.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,763 INFO    2026-08-08-09-08-20.fit | START
+2026-12-05 11:59:02,764 INFO    2026-08-08-09-08-20.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,764 INFO    2026-08-08-09-08-20.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,764 INFO    2026-08-09-08-24-37.fit | START
+2026-12-05 11:59:02,764 INFO    2026-08-09-08-24-37.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,765 INFO    2026-08-09-08-24-37.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,765 INFO    2026-08-07-07-45-27.fit | START
+2026-12-05 11:59:02,765 INFO    2026-08-07-07-45-27.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,765 INFO    2026-08-07-07-45-27.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,766 INFO    2026-08-06-17-18-56.fit | START
+2026-12-05 11:59:02,766 INFO    2026-08-06-17-18-56.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,766 INFO    2026-08-06-17-18-56.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,766 INFO    2026-08-06-06-41-42.fit | START
+2026-12-05 11:59:02,767 INFO    2026-08-06-06-41-42.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,767 INFO    2026-08-06-06-41-42.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,767 INFO    2026-08-05-06-42-05.fit | START
+2026-12-05 11:59:02,768 INFO    2026-08-05-06-42-05.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,768 INFO    2026-08-05-06-42-05.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,768 INFO    2026-08-10-06-02-10.fit | START
+2026-12-05 11:59:02,769 INFO    2026-08-10-06-02-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,769 INFO    2026-08-10-06-02-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,769 INFO    2026-08-11-06-26-49.fit | START
+2026-12-05 11:59:02,770 INFO    2026-08-11-06-26-49.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,770 INFO    2026-08-11-06-26-49.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,770 INFO    2026-08-11-17-27-12.fit | START
+2026-12-05 11:59:02,771 INFO    2026-08-11-17-27-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,771 INFO    2026-08-11-17-27-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,771 INFO    2026-08-12-06-25-42.fit | START
+2026-12-05 11:59:02,772 INFO    2026-08-12-06-25-42.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,772 INFO    2026-08-12-06-25-42.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,772 INFO    2026-08-13-06-06-00.fit | START
+2026-12-05 11:59:02,773 INFO    2026-08-13-06-06-00.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,773 INFO    2026-08-13-06-06-00.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,773 INFO    2026-08-14-06-31-53.fit | START
+2026-12-05 11:59:02,774 INFO    2026-08-14-06-31-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,774 INFO    2026-08-14-06-31-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,774 INFO    2026-08-15-09-11-48.fit | START
+2026-12-05 11:59:02,775 INFO    2026-08-15-09-11-48.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,775 INFO    2026-08-15-09-11-48.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,775 INFO    2026-08-16-09-27-01.fit | START
+2026-12-05 11:59:02,776 INFO    2026-08-16-09-27-01.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,776 INFO    2026-08-16-09-27-01.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,776 INFO    2026-08-17-06-30-56.fit | START
+2026-12-05 11:59:02,777 INFO    2026-08-17-06-30-56.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,777 INFO    2026-08-17-06-30-56.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,777 INFO    2026-08-22-08-23-06.fit | START
+2026-12-05 11:59:02,777 INFO    2026-08-22-08-23-06.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,777 INFO    2026-08-22-08-23-06.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,777 INFO    2026-08-23-07-47-44.fit | START
+2026-12-05 11:59:02,778 INFO    2026-08-23-07-47-44.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,778 INFO    2026-08-23-07-47-44.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,778 INFO    2026-08-24-06-11-39.fit | START
+2026-12-05 11:59:02,779 INFO    2026-08-24-06-11-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,779 INFO    2026-08-24-06-11-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,779 INFO    2026-08-25-06-19-42.fit | START
+2026-12-05 11:59:02,780 INFO    2026-08-25-06-19-42.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,780 INFO    2026-08-25-06-19-42.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,780 INFO    2026-08-25-06-54-12.fit | START
+2026-12-05 11:59:02,781 INFO    2026-08-25-06-54-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,781 INFO    2026-08-25-06-54-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,781 INFO    2026-08-25-06-04-35.fit | START
+2026-12-05 11:59:02,782 INFO    2026-08-25-06-04-35.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,782 INFO    2026-08-25-06-04-35.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,782 INFO    2026-08-26-06-17-24.fit | START
+2026-12-05 11:59:02,783 INFO    2026-08-26-06-17-24.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,783 INFO    2026-08-26-06-17-24.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,783 INFO    2026-08-27-07-02-52.fit | START
+2026-12-05 11:59:02,784 INFO    2026-08-27-07-02-52.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,784 INFO    2026-08-27-07-02-52.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,784 INFO    2026-08-27-06-05-12.fit | START
+2026-12-05 11:59:02,784 INFO    2026-08-27-06-05-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,784 INFO    2026-08-27-06-05-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,784 INFO    2026-08-27-06-19-04.fit | START
+2026-12-05 11:59:02,785 INFO    2026-08-27-06-19-04.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,785 INFO    2026-08-27-06-19-04.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,785 INFO    2026-08-28-06-14-22.fit | START
+2026-12-05 11:59:02,786 INFO    2026-08-28-06-14-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,786 INFO    2026-08-28-06-14-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,786 INFO    2026-08-29-09-24-47.fit | START
+2026-12-05 11:59:02,787 INFO    2026-08-29-09-24-47.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,787 INFO    2026-08-29-09-24-47.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,787 INFO    2026-08-30-08-48-22.fit | START
+2026-12-05 11:59:02,788 INFO    2026-08-30-08-48-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,788 INFO    2026-08-30-08-48-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,788 INFO    2026-08-30-09-34-53.fit | START
+2026-12-05 11:59:02,789 INFO    2026-08-30-09-34-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,789 INFO    2026-08-30-09-34-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,789 INFO    2026-08-30-08-19-57.fit | START
+2026-12-05 11:59:02,789 INFO    2026-08-30-08-19-57.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,790 INFO    2026-08-30-08-19-57.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,790 INFO    2026-08-31-06-22-45.fit | START
+2026-12-05 11:59:02,790 INFO    2026-08-31-06-22-45.fit | read FIT frames                    0.00s  file_kb=0 frames_iterated=0 frames_used=0 most_common={}
+2026-12-05 11:59:02,790 INFO    2026-08-31-06-22-45.fit | lap df + intensity matching        0.00s  laps=0 workout_steps=0
+2026-12-05 11:59:02,791 INFO    2026-08-31-06-22-45.fit | build DataFrames                   0.00s  records=0 lengths=0
+2026-12-05 11:59:02,793 INFO    2026-08-31-06-22-45.fit | post-processing                    0.00s  records=0
+2026-12-05 11:59:02,793 INFO    2026-08-31-06-22-45.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,793 INFO    2026-08-31-06-22-45.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,793 INFO    2026-09-02-06-13-00.fit | START
+2026-12-05 11:59:02,794 INFO    2026-09-02-06-13-00.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,794 INFO    2026-09-02-06-13-00.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,794 INFO    2026-09-03-06-22-14.fit | START
+2026-12-05 11:59:02,795 INFO    2026-09-03-06-22-14.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,795 INFO    2026-09-03-06-22-14.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,795 INFO    2026-09-04-06-15-22.fit | START
+2026-12-05 11:59:02,796 INFO    2026-09-04-06-15-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,796 INFO    2026-09-04-06-15-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,797 INFO    2026-09-05-08-21-59.fit | START
+2026-12-05 11:59:02,797 INFO    2026-09-05-08-21-59.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,797 INFO    2026-09-05-08-21-59.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,797 INFO    2026-09-06-09-26-46.fit | START
+2026-12-05 11:59:02,798 INFO    2026-09-06-09-26-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,799 INFO    2026-09-06-09-26-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,799 INFO    2026-09-07-08-47-53.fit | START
+2026-12-05 11:59:02,800 INFO    2026-09-07-08-47-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,800 INFO    2026-09-07-08-47-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,800 INFO    2026-09-08-06-25-25.fit | START
+2026-12-05 11:59:02,800 INFO    2026-09-08-06-25-25.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,800 INFO    2026-09-08-06-25-25.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,800 INFO    2026-09-01-06-25-01.fit | START
+2026-12-05 11:59:02,801 INFO    2026-09-01-06-25-01.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,801 INFO    2026-09-01-06-25-01.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,801 INFO    2026-09-09-05-52-01.fit | START
+2026-12-05 11:59:02,802 INFO    2026-09-09-05-52-01.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,802 INFO    2026-09-09-05-52-01.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,802 INFO    2026-09-10-06-13-58.fit | START
+2026-12-05 11:59:02,803 INFO    2026-09-10-06-13-58.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,803 INFO    2026-09-10-06-13-58.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,803 INFO    2026-09-11-06-02-10.fit | START
+2026-12-05 11:59:02,804 INFO    2026-09-11-06-02-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,804 INFO    2026-09-11-06-02-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,804 INFO    2026-09-13-10-21-23.fit | START
+2026-12-05 11:59:02,805 INFO    2026-09-13-10-21-23.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,805 INFO    2026-09-13-10-21-23.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,805 INFO    2026-09-13-17-53-29.fit | START
+2026-12-05 11:59:02,806 INFO    2026-09-13-17-53-29.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,806 INFO    2026-09-13-17-53-29.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,806 INFO    2026-09-14-07-00-04.fit | START
+2026-12-05 11:59:02,807 INFO    2026-09-14-07-00-04.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,807 INFO    2026-09-14-07-00-04.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,807 INFO    2026-09-14-06-12-37.fit | START
+2026-12-05 11:59:02,807 INFO    2026-09-14-06-12-37.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,807 INFO    2026-09-14-06-12-37.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,807 INFO    2026-09-14-06-28-11.fit | START
+2026-12-05 11:59:02,808 INFO    2026-09-14-06-28-11.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,809 INFO    2026-09-14-06-28-11.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,809 INFO    2026-09-15-06-29-16.fit | START
+2026-12-05 11:59:02,809 INFO    2026-09-15-06-29-16.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,809 INFO    2026-09-15-06-29-16.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,809 INFO    2026-09-15-13-05-59.fit | START
+2026-12-05 11:59:02,810 INFO    2026-09-15-13-05-59.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,810 INFO    2026-09-15-13-05-59.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,810 INFO    2026-09-16-06-01-04.fit | START
+2026-12-05 11:59:02,811 INFO    2026-09-16-06-01-04.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,811 INFO    2026-09-16-06-01-04.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,811 INFO    2026-09-17-06-21-57.fit | START
+2026-12-05 11:59:02,812 INFO    2026-09-17-06-21-57.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,812 INFO    2026-09-17-06-21-57.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,812 INFO    2026-09-17-17-29-32.fit | START
+2026-12-05 11:59:02,813 INFO    2026-09-17-17-29-32.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,813 INFO    2026-09-17-17-29-32.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,813 INFO    2026-09-18-08-17-16.fit | START
+2026-12-05 11:59:02,814 INFO    2026-09-18-08-17-16.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,814 INFO    2026-09-18-08-17-16.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,814 INFO    2026-09-19-12-46-18.fit | START
+2026-12-05 11:59:02,815 INFO    2026-09-19-12-46-18.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,815 INFO    2026-09-19-12-46-18.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,815 INFO    2026-09-20-14-47-52.fit | START
+2026-12-05 11:59:02,816 INFO    2026-09-20-14-47-52.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,816 INFO    2026-09-20-14-47-52.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,816 INFO    2026-09-21-06-09-36.fit | START
+2026-12-05 11:59:02,817 INFO    2026-09-21-06-09-36.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,817 INFO    2026-09-21-06-09-36.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,817 INFO    2026-09-22-06-42-26.fit | START
+2026-12-05 11:59:02,818 INFO    2026-09-22-06-42-26.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,818 INFO    2026-09-22-06-42-26.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,818 INFO    2026-09-22-17-12-19.fit | START
+2026-12-05 11:59:02,818 INFO    2026-09-22-17-12-19.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,819 INFO    2026-09-22-17-12-19.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,819 INFO    2026-09-23-05-48-34.fit | START
+2026-12-05 11:59:02,820 INFO    2026-09-23-05-48-34.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,820 INFO    2026-09-23-05-48-34.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,820 INFO    2026-09-24-06-30-23.fit | START
+2026-12-05 11:59:02,821 INFO    2026-09-24-06-30-23.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,821 INFO    2026-09-24-06-30-23.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,821 INFO    2026-09-25-06-50-31.fit | START
+2026-12-05 11:59:02,822 INFO    2026-09-25-06-50-31.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,822 INFO    2026-09-25-06-50-31.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,822 INFO    2026-09-25-17-25-58.fit | START
+2026-12-05 11:59:02,823 INFO    2026-09-25-17-25-58.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,823 INFO    2026-09-25-17-25-58.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,823 INFO    2026-09-26-08-56-22.fit | START
+2026-12-05 11:59:02,823 INFO    2026-09-26-08-56-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,824 INFO    2026-09-26-08-56-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,824 INFO    2026-09-26-09-28-03.fit | START
+2026-12-05 11:59:02,824 INFO    2026-09-26-09-28-03.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,824 INFO    2026-09-26-09-28-03.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,824 INFO    2026-09-26-10-12-59.fit | START
+2026-12-05 11:59:02,825 INFO    2026-09-26-10-12-59.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,825 INFO    2026-09-26-10-12-59.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,825 INFO    2026-09-27-09-09-31.fit | START
+2026-12-05 11:59:02,826 INFO    2026-09-27-09-09-31.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,826 INFO    2026-09-27-09-09-31.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,826 INFO    2026-09-28-06-13-21.fit | START
+2026-12-05 11:59:02,827 INFO    2026-09-28-06-13-21.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,827 INFO    2026-09-28-06-13-21.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,827 INFO    2026-09-29-06-26-46.fit | START
+2026-12-05 11:59:02,828 INFO    2026-09-29-06-26-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,828 INFO    2026-09-29-06-26-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,828 INFO    2026-09-30-06-18-14.fit | START
+2026-12-05 11:59:02,829 INFO    2026-09-30-06-18-14.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,829 INFO    2026-09-30-06-18-14.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,829 INFO    2026-10-01-07-22-39.fit | START
+2026-12-05 11:59:02,829 INFO    2026-10-01-07-22-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,829 INFO    2026-10-01-07-22-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,830 INFO    2026-10-01-06-20-21.fit | START
+2026-12-05 11:59:02,830 INFO    2026-10-01-06-20-21.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,830 INFO    2026-10-01-06-20-21.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,830 INFO    2026-10-01-06-33-19.fit | START
+2026-12-05 11:59:02,831 INFO    2026-10-01-06-33-19.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,831 INFO    2026-10-01-06-33-19.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,831 INFO    2026-10-02-06-46-26.fit | START
+2026-12-05 11:59:02,832 INFO    2026-10-02-06-46-26.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,832 INFO    2026-10-02-06-46-26.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,832 INFO    2026-10-03-09-02-05.fit | START
+2026-12-05 11:59:02,832 INFO    2026-10-03-09-02-05.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,832 INFO    2026-10-03-09-02-05.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,832 INFO    2026-10-03-09-32-45.fit | START
+2026-12-05 11:59:02,833 INFO    2026-10-03-09-32-45.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,833 INFO    2026-10-03-09-32-45.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,833 INFO    2026-10-03-10-24-51.fit | START
+2026-12-05 11:59:02,834 INFO    2026-10-03-10-24-51.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,834 INFO    2026-10-03-10-24-51.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,834 INFO    2026-10-04-10-17-09.fit | START
+2026-12-05 11:59:02,835 INFO    2026-10-04-10-17-09.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,835 INFO    2026-10-04-10-17-09.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,835 INFO    2026-10-05-06-30-34.fit | START
+2026-12-05 11:59:02,835 INFO    2026-10-05-06-30-34.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,835 INFO    2026-10-05-06-30-34.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,836 INFO    2026-10-05-12-22-46.fit | START
+2026-12-05 11:59:02,836 INFO    2026-10-05-12-22-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,836 INFO    2026-10-05-12-22-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,836 INFO    2026-10-06-06-21-19.fit | START
+2026-12-05 11:59:02,837 INFO    2026-10-06-06-21-19.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,837 INFO    2026-10-06-06-21-19.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,837 INFO    2026-10-07-05-47-06.fit | START
+2026-12-05 11:59:02,838 INFO    2026-10-07-05-47-06.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,838 INFO    2026-10-07-05-47-06.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,838 INFO    2026-10-08-07-24-08.fit | START
+2026-12-05 11:59:02,838 INFO    2026-10-08-07-24-08.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,838 INFO    2026-10-08-07-24-08.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,838 INFO    2026-10-09-11-03-00.fit | START
+2026-12-05 11:59:02,839 INFO    2026-10-09-11-03-00.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,839 INFO    2026-10-09-11-03-00.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,839 INFO    2026-10-10-09-09-32.fit | START
+2026-12-05 11:59:02,840 INFO    2026-10-10-09-09-32.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,840 INFO    2026-10-10-09-09-32.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,840 INFO    2026-10-11-14-26-46.fit | START
+2026-12-05 11:59:02,841 INFO    2026-10-11-14-26-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,841 INFO    2026-10-11-14-26-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,841 INFO    2026-10-12-10-00-41.fit | START
+2026-12-05 11:59:02,841 INFO    2026-10-12-10-00-41.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,842 INFO    2026-10-12-10-00-41.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,842 INFO    2026-10-13-06-15-53.fit | START
+2026-12-05 11:59:02,842 INFO    2026-10-13-06-15-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,842 INFO    2026-10-13-06-15-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,842 INFO    2026-10-14-06-46-14.fit | START
+2026-12-05 11:59:02,843 INFO    2026-10-14-06-46-14.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,843 INFO    2026-10-14-06-46-14.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,843 INFO    2026-10-14-17-27-11.fit | START
+2026-12-05 11:59:02,844 INFO    2026-10-14-17-27-11.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,844 INFO    2026-10-14-17-27-11.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,844 INFO    2026-10-15-06-18-34.fit | START
+2026-12-05 11:59:02,844 INFO    2026-10-15-06-18-34.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,844 INFO    2026-10-15-06-18-34.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,844 INFO    2026-10-13-06-46-18.fit | START
+2026-12-05 11:59:02,845 INFO    2026-10-13-06-46-18.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,845 INFO    2026-10-13-06-46-18.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,845 INFO    2026-10-13-06-03-32.fit | START
+2026-12-05 11:59:02,845 INFO    2026-10-13-06-03-32.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,845 INFO    2026-10-13-06-03-32.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,846 INFO    2026-10-16-06-13-35.fit | START
+2026-12-05 11:59:02,846 INFO    2026-10-16-06-13-35.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,846 INFO    2026-10-16-06-13-35.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,846 INFO    2026-10-17-07-41-39.fit | START
+2026-12-05 11:59:02,847 INFO    2026-10-17-07-41-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,847 INFO    2026-10-17-07-41-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,847 INFO    2026-10-17-09-13-10.fit | START
+2026-12-05 11:59:02,847 INFO    2026-10-17-09-13-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,847 INFO    2026-10-17-09-13-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,847 INFO    2026-10-18-07-38-41.fit | START
+2026-12-05 11:59:02,848 INFO    2026-10-18-07-38-41.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,848 INFO    2026-10-18-07-38-41.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,848 INFO    2026-10-17-08-31-51.fit | START
+2026-12-05 11:59:02,849 INFO    2026-10-17-08-31-51.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,849 INFO    2026-10-17-08-31-51.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,849 INFO    2026-10-19-06-13-12.fit | START
+2026-12-05 11:59:02,850 INFO    2026-10-19-06-13-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,850 INFO    2026-10-19-06-13-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,850 INFO    2026-10-19-06-49-56.fit | START
+2026-12-05 11:59:02,850 INFO    2026-10-19-06-49-56.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,850 INFO    2026-10-19-06-49-56.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,850 INFO    2026-10-20-06-10-12.fit | START
+2026-12-05 11:59:02,851 INFO    2026-10-20-06-10-12.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,851 INFO    2026-10-20-06-10-12.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,851 INFO    2026-10-21-06-45-25.fit | START
+2026-12-05 11:59:02,852 INFO    2026-10-21-06-45-25.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,852 INFO    2026-10-21-06-45-25.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,852 INFO    2026-10-22-06-04-09.fit | START
+2026-12-05 11:59:02,853 INFO    2026-10-22-06-04-09.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,853 INFO    2026-10-22-06-04-09.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,853 INFO    2026-10-23-06-18-39.fit | START
+2026-12-05 11:59:02,854 INFO    2026-10-23-06-18-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,854 INFO    2026-10-23-06-18-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,854 INFO    2026-10-24-08-28-40.fit | START
+2026-12-05 11:59:02,854 INFO    2026-10-24-08-28-40.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,854 INFO    2026-10-24-08-28-40.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,854 INFO    2026-10-24-09-00-37.fit | START
+2026-12-05 11:59:02,855 INFO    2026-10-24-09-00-37.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,855 INFO    2026-10-24-09-00-37.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,855 INFO    2026-10-24-09-54-30.fit | START
+2026-12-05 11:59:02,856 INFO    2026-10-24-09-54-30.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,856 INFO    2026-10-24-09-54-30.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,856 INFO    2026-10-25-10-14-44.fit | START
+2026-12-05 11:59:02,857 INFO    2026-10-25-10-14-44.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,857 INFO    2026-10-25-10-14-44.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,857 INFO    2026-10-25-07-36-08.fit | START
+2026-12-05 11:59:02,857 INFO    2026-10-25-07-36-08.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,858 INFO    2026-10-25-07-36-08.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,858 INFO    2026-10-26-06-15-04.fit | START
+2026-12-05 11:59:02,858 INFO    2026-10-26-06-15-04.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,858 INFO    2026-10-26-06-15-04.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,858 INFO    2026-10-27-06-36-13.fit | START
+2026-12-05 11:59:02,859 INFO    2026-10-27-06-36-13.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,859 INFO    2026-10-27-06-36-13.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,859 INFO    2026-10-27-17-29-31.fit | START
+2026-12-05 11:59:02,860 INFO    2026-10-27-17-29-31.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,860 INFO    2026-10-27-17-29-31.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,860 INFO    2026-10-28-17-57-41.fit | START
+2026-12-05 11:59:02,860 INFO    2026-10-28-17-57-41.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,860 INFO    2026-10-28-17-57-41.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,861 INFO    2026-10-29-06-05-10.fit | START
+2026-12-05 11:59:02,861 INFO    2026-10-29-06-05-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,861 INFO    2026-10-29-06-05-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,861 INFO    2026-10-30-06-27-13.fit | START
+2026-12-05 11:59:02,862 INFO    2026-10-30-06-27-13.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,862 INFO    2026-10-30-06-27-13.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,862 INFO    2026-10-30-17-31-29.fit | START
+2026-12-05 11:59:02,862 INFO    2026-10-30-17-31-29.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,862 INFO    2026-10-30-17-31-29.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,863 INFO    2026-10-31-08-06-27.fit | START
+2026-12-05 11:59:02,863 INFO    2026-10-31-08-06-27.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,863 INFO    2026-10-31-08-06-27.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,863 INFO    2026-11-01-10-15-41.fit | START
+2026-12-05 11:59:02,864 INFO    2026-11-01-10-15-41.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,864 INFO    2026-11-01-10-15-41.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,864 INFO    2026-11-01-10-51-02.fit | START
+2026-12-05 11:59:02,865 INFO    2026-11-01-10-51-02.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,865 INFO    2026-11-01-10-51-02.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,865 INFO    2026-11-01-11-13-29.fit | START
+2026-12-05 11:59:02,866 INFO    2026-11-01-11-13-29.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,866 INFO    2026-11-01-11-13-29.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,866 INFO    2026-11-02-05-42-19.fit | START
+2026-12-05 11:59:02,866 INFO    2026-11-02-05-42-19.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,866 INFO    2026-11-02-05-42-19.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,866 INFO    2026-11-02-17-11-15.fit | START
+2026-12-05 11:59:02,867 INFO    2026-11-02-17-11-15.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,867 INFO    2026-11-02-17-11-15.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,867 INFO    2026-11-03-05-46-36.fit | START
+2026-12-05 11:59:02,869 INFO    2026-11-03-05-46-36.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,869 INFO    2026-11-03-05-46-36.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,869 INFO    2026-11-04-05-54-22.fit | START
+2026-12-05 11:59:02,869 INFO    2026-11-04-05-54-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,869 INFO    2026-11-04-05-54-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,870 INFO    2026-11-05-05-45-58.fit | START
+2026-12-05 11:59:02,871 INFO    2026-11-05-05-45-58.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,871 INFO    2026-11-05-05-45-58.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,871 INFO    2026-11-06-06-06-38.fit | START
+2026-12-05 11:59:02,872 INFO    2026-11-06-06-06-38.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,872 INFO    2026-11-06-06-06-38.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,872 INFO    2026-11-06-17-17-48.fit | START
+2026-12-05 11:59:02,872 INFO    2026-11-06-17-17-48.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,873 INFO    2026-11-06-17-17-48.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,873 INFO    2026-11-07-09-48-53.fit | START
+2026-12-05 11:59:02,873 INFO    2026-11-07-09-48-53.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,873 INFO    2026-11-07-09-48-53.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,873 INFO    2026-11-08-10-01-49.fit | START
+2026-12-05 11:59:02,874 INFO    2026-11-08-10-01-49.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,874 INFO    2026-11-08-10-01-49.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,875 INFO    2026-11-08-10-39-23.fit | START
+2026-12-05 11:59:02,875 INFO    2026-11-08-10-39-23.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,875 INFO    2026-11-08-10-39-23.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,875 INFO    2026-11-08-11-24-55.fit | START
+2026-12-05 11:59:02,876 INFO    2026-11-08-11-24-55.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,876 INFO    2026-11-08-11-24-55.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,876 INFO    2026-11-09-06-33-10.fit | START
+2026-12-05 11:59:02,877 INFO    2026-11-09-06-33-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,877 INFO    2026-11-09-06-33-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,877 INFO    2026-11-10-05-44-30.fit | START
+2026-12-05 11:59:02,877 INFO    2026-11-10-05-44-30.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,877 INFO    2026-11-10-05-44-30.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,877 INFO    2026-11-10-06-05-10.fit | START
+2026-12-05 11:59:02,878 INFO    2026-11-10-06-05-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,879 INFO    2026-11-10-06-05-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,879 INFO    2026-11-10-06-43-34.fit | START
+2026-12-05 11:59:02,879 INFO    2026-11-10-06-43-34.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,880 INFO    2026-11-10-06-43-34.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,880 INFO    2026-11-11-06-25-20.fit | START
+2026-12-05 11:59:02,880 INFO    2026-11-11-06-25-20.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,880 INFO    2026-11-11-06-25-20.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,880 INFO    2026-11-12-05-52-22.fit | START
+2026-12-05 11:59:02,881 INFO    2026-11-12-05-52-22.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,881 INFO    2026-11-12-05-52-22.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,881 INFO    2026-11-13-06-41-20.fit | START
+2026-12-05 11:59:02,882 INFO    2026-11-13-06-41-20.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,882 INFO    2026-11-13-06-41-20.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,882 INFO    2026-11-13-17-06-01.fit | START
+2026-12-05 11:59:02,883 INFO    2026-11-13-17-06-01.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,883 INFO    2026-11-13-17-06-01.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,883 INFO    2026-11-14-08-33-58.fit | START
+2026-12-05 11:59:02,884 INFO    2026-11-14-08-33-58.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,884 INFO    2026-11-14-08-33-58.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,884 INFO    2026-11-15-11-05-38.fit | START
+2026-12-05 11:59:02,884 INFO    2026-11-15-11-05-38.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,884 INFO    2026-11-15-11-05-38.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,884 INFO    2026-11-15-11-49-21.fit | START
+2026-12-05 11:59:02,885 INFO    2026-11-15-11-49-21.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,885 INFO    2026-11-15-11-49-21.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,885 INFO    2026-11-15-12-24-39.fit | START
+2026-12-05 11:59:02,886 INFO    2026-11-15-12-24-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,886 INFO    2026-11-15-12-24-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,886 INFO    2026-11-16-17-27-54.fit | START
+2026-12-05 11:59:02,887 INFO    2026-11-16-17-27-54.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,887 INFO    2026-11-16-17-27-54.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,887 INFO    2026-11-17-06-07-20.fit | START
+2026-12-05 11:59:02,887 INFO    2026-11-17-06-07-20.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,887 INFO    2026-11-17-06-07-20.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,887 INFO    2026-11-18-05-59-25.fit | START
+2026-12-05 11:59:02,888 INFO    2026-11-18-05-59-25.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,888 INFO    2026-11-18-05-59-25.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,888 INFO    2026-11-19-06-15-03.fit | START
+2026-12-05 11:59:02,889 INFO    2026-11-19-06-15-03.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,889 INFO    2026-11-19-06-15-03.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,889 INFO    2026-11-20-07-47-15.fit | START
+2026-12-05 11:59:02,889 INFO    2026-11-20-07-47-15.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,890 INFO    2026-11-20-07-47-15.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,890 INFO    2026-11-21-08-45-07.fit | START
+2026-12-05 11:59:02,890 INFO    2026-11-21-08-45-07.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,890 INFO    2026-11-21-08-45-07.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,890 INFO    2026-11-22-19-32-32.fit | START
+2026-12-05 11:59:02,891 INFO    2026-11-22-19-32-32.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,891 INFO    2026-11-22-19-32-32.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,891 INFO    2026-11-23-17-28-10.fit | START
+2026-12-05 11:59:02,891 INFO    2026-11-23-17-28-10.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,891 INFO    2026-11-23-17-28-10.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,891 INFO    2026-11-23-17-59-33.fit | START
+2026-12-05 11:59:02,892 INFO    2026-11-23-17-59-33.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,892 INFO    2026-11-23-17-59-33.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,892 INFO    2026-11-24-09-08-08.fit | START
+2026-12-05 11:59:02,893 INFO    2026-11-24-09-08-08.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,893 INFO    2026-11-24-09-08-08.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,893 INFO    2026-11-25-09-23-16.fit | START
+2026-12-05 11:59:02,893 INFO    2026-11-25-09-23-16.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,893 INFO    2026-11-25-09-23-16.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,894 INFO    2026-11-26-07-10-41.fit | START
+2026-12-05 11:59:02,894 INFO    2026-11-26-07-10-41.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,894 INFO    2026-11-26-07-10-41.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,894 INFO    2026-11-26-08-01-13.fit | START
+2026-12-05 11:59:02,895 INFO    2026-11-26-08-01-13.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,895 INFO    2026-11-26-08-01-13.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,895 INFO    2026-11-26-08-32-45.fit | START
+2026-12-05 11:59:02,895 INFO    2026-11-26-08-32-45.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,895 INFO    2026-11-26-08-32-45.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,895 INFO    2026-11-27-09-26-39.fit | START
+2026-12-05 11:59:02,896 INFO    2026-11-27-09-26-39.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,896 INFO    2026-11-27-09-26-39.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,896 INFO    2026-11-29-08-21-31.fit | START
+2026-12-05 11:59:02,897 INFO    2026-11-29-08-21-31.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,897 INFO    2026-11-29-08-21-31.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,897 INFO    2026-11-30-06-32-28.fit | START
+2026-12-05 11:59:02,897 INFO    2026-11-30-06-32-28.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,898 INFO    2026-11-30-06-32-28.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,898 INFO    2026-12-01-06-33-26.fit | START
+2026-12-05 11:59:02,899 INFO    2026-12-01-06-33-26.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,899 INFO    2026-12-01-06-33-26.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,899 INFO    2026-12-02-06-20-48.fit | START
+2026-12-05 11:59:02,900 INFO    2026-12-02-06-20-48.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,900 INFO    2026-12-02-06-20-48.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,900 INFO    2026-12-02-12-30-58.fit | START
+2026-12-05 11:59:02,901 INFO    2026-12-02-12-30-58.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,901 INFO    2026-12-02-12-30-58.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,901 INFO    2026-12-03-06-21-04.fit | START
+2026-12-05 11:59:02,901 INFO    2026-12-03-06-21-04.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,901 INFO    2026-12-03-06-21-04.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,901 INFO    2026-12-04-05-59-46.fit | START
+2026-12-05 11:59:02,902 INFO    2026-12-04-05-59-46.fit | decode total (get_dataframes)      0.00s  
+2026-12-05 11:59:02,902 INFO    2026-12-04-05-59-46.fit | TOTAL                              0.00s  (skipped: file_id already in database)
+2026-12-05 11:59:02,902 INFO    2026-12-05-08-46-52.fit | START
+2026-12-05 11:59:03,114 INFO    2026-12-05-08-46-52.fit | read FIT frames                    0.21s  file_kb=167 frames_iterated=7365 frames_used=2366 most_common={'gps_metadata': 2368, 'record': 2360, 'unknown_534': 2360}
+2026-12-05 11:59:03,116 INFO    2026-12-05-08-46-52.fit | lap df + intensity matching        0.00s  laps=1 workout_steps=0
+2026-12-05 11:59:03,120 INFO    2026-12-05-08-46-52.fit | build DataFrames                   0.00s  records=2360 lengths=0
+2026-12-05 11:59:03,122 INFO    2026-12-05-08-46-52.fit | post-processing                    0.00s  records=2360
+2026-12-05 11:59:03,122 INFO    2026-12-05-08-46-52.fit | decode total (get_dataframes)      0.22s  
+Timeout (0:01:00)!
+Thread 0x00007f94156d6bc0 [python3] (most recent call first):
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 73 in create_connection
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connection.py", line 204 in _new_conn
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connection.py", line 759 in connect
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1093 in _validate_conn
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 464 in _make_request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 787 in urlopen
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/adapters.py", line 644 in send
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/sessions.py", line 703 in send
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/sessions.py", line 589 in request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/api.py", line 59 in request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/api.py", line 73 in get
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 72 in reverse_geocode
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 133 in build_default_activity_name
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 304 in <module>
+Timeout (0:01:00)!
+Thread 0x00007f94156d6bc0 [python3] (most recent call first):
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/util/connection.py", line 73 in create_connection
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connection.py", line 204 in _new_conn
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connection.py", line 759 in connect
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 1093 in _validate_conn
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 464 in _make_request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/urllib3/connectionpool.py", line 787 in urlopen
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/adapters.py", line 644 in send
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/sessions.py", line 703 in send
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/sessions.py", line 589 in request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/api.py", line 59 in request
+  File "/home/heath/Github/Fitness-File-Parser/venv/lib/python3.14/site-packages/requests/api.py", line 73 in get
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 72 in reverse_geocode
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 133 in build_default_activity_name
+  File "/home/heath/Github/Fitness-File-Parser/parse_fit_watch.py", line 304 in <module>
+2026-12-05 12:01:20,343 WARNING 2026-12-05-08-46-52.fit | activity name (may reverse geocode)   137.22s  
+2026-12-05 12:01:20,359 INFO    2026-12-05-08-46-52.fit | insert activity                    0.02s  
+2026-12-05 12:01:20,367 INFO    2026-12-05-08-46-52.fit | insert file_id                     0.01s  rows=1
+2026-12-05 12:01:20,374 INFO    2026-12-05-08-46-52.fit | insert lap                         0.01s  rows=1
+2026-12-05 12:01:20,410 INFO    2026-12-05-08-46-52.fit | insert record                      0.04s  rows=2360
+2026-12-05 12:01:20,416 INFO    2026-12-05-08-46-52.fit | insert session                     0.01s  rows=1
+2026-12-05 12:01:20,416 INFO    2026-12-05-08-46-52.fit | insert length                      0.00s  rows=0
+2026-12-05 12:01:20,422 INFO    2026-12-05-08-46-52.fit | insert event                       0.01s  rows=2
+2026-12-05 12:01:20,422 WARNING 2026-12-05-08-46-52.fit | TOTAL                            137.52s  (done)
