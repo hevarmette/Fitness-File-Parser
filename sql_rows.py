@@ -1,24 +1,20 @@
 """Shared row-building utilities for the FIT-parser database insert path.
 
-This module is the single, readable source of truth for **which columns land in
-which table and in what order**. The per-table column lists here are laid out to
-mirror ``schema_garmin_data.sql`` so a FIT-literate reader can line the INSERT
+This module is the single, readable source of truth for which columns land in
+which table and in what order. The per-table column lists here are laid out to
+mirror schema_garmin_data.sql so a FIT-literate reader can line the INSERT
 column list up against the table definition at a glance.
 
 Two consumers build on this structure:
 
-* Parameterized DB inserts (``psycopg`` ``executemany`` / ``cursor.copy()``)
-  use :func:`dataframe_to_rows` to turn a DataFrame into a list of value tuples
-  with ``NaN``/``NaT``/missing → ``None`` (which the driver emits as SQL
-  ``NULL``). Text is bound as a parameter, so apostrophes and SQL-like content
-  are always safe — no manual escaping.
-* The offline ``.sql`` file fallback uses :func:`format_sql_value` (built on the
-  same row-builder) so its output stays equivalent in effect to a parameterized
-  insert: the same columns, the same ``NULL`` handling, and the same doubled
-  single-quote escaping for text.
+* Parameterized DB inserts  
+use :func:`dataframe_to_rows` to turn a DataFrame into a list of value tuples
+  with NaN/NaT/missing → None 
+* The offline .sql file fallback uses :func:`format_sql_value` with the
+  same NULL handling, and the same doubled single-quote escaping for text.
 
 Nothing here decodes FIT frames; it only shapes already-decoded DataFrames for
-insertion. Decoder logic lives in ``helpers.get_dataframes`` and is untouched.
+insertion. Decoder logic lives in helpers.get_dataframes and is untouched.
 """
 
 from __future__ import annotations

@@ -1,83 +1,8 @@
-/* renamed record columns: speed to enhanced_speed
-added fractional_cadence which is a floating decimal to one decimal place
-fractional_cadence DECIMAL(1,1)
-dropped power and temperature columns
-DONE IMPLEMENTING THE ABOVE
-
-changed lap columns from ['number', 'start_time', 'total_distance', 'total_elapsed_time', 'max_speed', 
-'max_heart_rate', 'avg_heart_rate']
-to ['number', 'start_time', 'total_distance', 
-	ADD				 'total_timer_time', 'total_ascent', 'total_descent', 
-					 'avg_heart_rate', 'max_heart_rate', 
-	ADD				 'avg_step_length', 'avg_stance_time', 'avg_stance_time_balance', 'avg_running_cadence', 
-					 'avg_vertical_oscillation', 'avg_vertical_ratio']
-	REMOVE			 'max_speed', 'total_elapsed_time'
-
-total_ascent smallint
-total_descent smallint
-avg_vertical_oscillation real
-avg_stance_time real
-avg_vertical_ratio real
-avg_stance_time_balance real
-avg_step_length real
-avg_heart_rate smallint
-max_heart_rate smallint
-avg_running_cadence smallint
-total_timer_time real
-DONE IMPLEMENTING THE ABOVE
- */
--- Create sequences
-/*CREATE SEQUENCE file_id_record_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-CREATE SEQUENCE lap_lap_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-CREATE SEQUENCE record_record_id_seq
-    AS bigint
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-CREATE SEQUENCE session_session_id_seq
-    AS integer
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-    
-
-CREATE SEQUENCE length_length_id_seq
-  AS integer
-  START WITH 1
-  INCREMENT BY 1
-  NO MINVALUE
-  NO MAXVALUE
-  CACHE 1;
-*/
-
 -- Create tables with default values from sequences
 CREATE TABLE activity (
     --activity_id bigint DEFAULT nextval('lap_lap_id_seq'::regclass) NOT NULL,
     activity_id bigserial NOT NULL,
     "timestamp" timestamp with time zone,
-    /*
-    insert new columns from json here
-    Distance  Duration Workout_Feel Effort Category                Activity_Name                                        Description
-    */
     adjusted_distance real,
     adjusted_duration real,
     workout_feel smallint,
@@ -85,7 +10,6 @@ CREATE TABLE activity (
     category char(15),
     activity_name text,
     description text,
-    
     total_timer_time real,
     local_timestamp timestamp without time zone,
     num_sessions integer,
