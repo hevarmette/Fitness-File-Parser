@@ -17,7 +17,7 @@ import psycopg
 from dateutil import parser
 from dotenv import load_dotenv
 
-from timing_log import StageTimer
+from timing_log import StageTimer, is_timing_enabled
 
 # -------------------------
 # COLUMN DEFINITIONS
@@ -581,8 +581,9 @@ def get_dataframes(
     # Diagnostics only (see timing_log.py): how many frames of each message name the
     # file holds, and per-stage durations, to tell whether a slow file is slow
     # because it is huge / full of unused frames, or because a later stage is slow.
+    timing_enabled = is_timing_enabled()
     timer = StageTimer(os.path.basename(fname))
-    message_counts: Counter[str] = Counter()
+    message_counts: Counter[str] | None = Counter() if timing_enabled else None
 
     # Iterate through the FIT file. `fitdecode` yields every frame type in the
     # file, but the schema only uses the names in WANTED_MESSAGE_NAMES. We skip
@@ -595,7 +596,8 @@ def get_dataframes(
             if not isinstance(frame, fitdecode.records.FitDataMessage):
                 continue
 
-            message_counts[frame.name] += 1
+            if message_counts is not None:
+                message_counts[frame.name] += 1
 
             if frame.name not in WANTED_MESSAGE_NAMES:
                 continue
@@ -662,14 +664,15 @@ def get_dataframes(
                 # Some files contain a `workout` message with no name; keep None then.
                 workout_name = frame.get_value("wkt_name", fallback=None) or None
 
-    frames_used = sum(n for name, n in message_counts.items() if name in WANTED_MESSAGE_NAMES)
-    timer.lap(
-        "read FIT frames",
-        file_kb=os.path.getsize(fname) // 1024,
-        frames_iterated=sum(message_counts.values()),
-        frames_used=frames_used,
-        most_common=dict(message_counts.most_common(3)),
-    )
+    if message_counts is not None:
+        frames_used = sum(n for name, n in message_counts.items() if name in WANTED_MESSAGE_NAMES)
+        timer.lap(
+            "read FIT frames",
+            file_kb=os.path.getsize(fname) // 1024,
+            frames_iterated=sum(message_counts.values()),
+            frames_used=frames_used,
+            most_common=dict(message_counts.most_common(3)),
+        )
 
     # Build DataFrames
     lap_df = create_safe_df(lap_data, lap, "lap_df", activity_id)

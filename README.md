@@ -85,6 +85,7 @@ python3 parse_fit_garmin_connect.py -c
   ```bash
   python3 parse_fit_garmin_connect.py -c -n
   ```
+- Pass `--verbose` (or `-v`) to enable stage timing logs and hang watchdog diagnostics (`timing.log`).
 
 ### Original files (`.fit` only)
 
@@ -103,6 +104,7 @@ python3 parse_fit_watch.py -c
   ```bash
   python3 parse_fit_watch.py -c -n
   ```
+- Pass `--verbose` (or `-v`) to enable stage timing logs and hang watchdog diagnostics (`timing.log`).
 
 ## Development
 

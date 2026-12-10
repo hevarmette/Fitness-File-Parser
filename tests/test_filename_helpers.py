@@ -16,7 +16,7 @@ SAMPLE_DIR = Path(__file__).resolve().parent.parent / "example activities"
 def test_sample_files_classification() -> None:
     """Verify that all sample .fit files in example activities are correctly classified."""
     fit_files = sorted(SAMPLE_DIR.glob("**/*.fit"))
-    assert len(fit_files) == 22
+    assert len(fit_files) == 23
 
     for path in fit_files:
         name = path.name

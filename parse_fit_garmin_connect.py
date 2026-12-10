@@ -103,8 +103,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Simulate run without parsing files or inserting into the database.",
     )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Enable verbose timing logs and hang watchdog diagnostics.",
+    )
     args = parser.parse_args()
-    configure_logging()
+    configure_logging(verbose=args.verbose)
 
     # Flag to only write sql, does not require connection to a database. Otherwise connect to db.
     ONLY_WRITE_FILE = False

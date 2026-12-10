@@ -69,7 +69,13 @@ def reverse_geocode(lat: float, lon: float) -> tuple[str | None, str | None]:
         # OSM fair use policy — 1 request per second minimum
         time.sleep(1)
 
-        response = requests.get(url, params=params, headers={"User-Agent": "fit-parser"})
+        response = requests.get(
+            url,
+            params=params,
+            headers={"User-Agent": "fit-parser"},
+            timeout=5,
+        )
+        response.raise_for_status()
         data = response.json()
 
         addr = data.get("address", {})
@@ -225,8 +231,14 @@ if __name__ == "__main__":
         action="store_true",
         help="Simulate run without parsing full records or inserting into the database.",
     )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Enable verbose timing logs and hang watchdog diagnostics.",
+    )
     args = parser.parse_args()
-    configure_logging()
+    configure_logging(verbose=args.verbose)
 
     # Secondary logic: check if file_id already exists in the DB instead of after_date.
     CHECK_DB_FOR_EXISTING = args.check_existing

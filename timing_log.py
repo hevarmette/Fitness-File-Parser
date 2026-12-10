@@ -41,9 +41,15 @@ STACK_DUMP_INTERVAL_SECONDS = 60
 
 # Open handle on timing.log, shared with faulthandler (which needs a real file).
 _dump_stream: IO[str] | None = None
+_enabled: bool = False
 
 
-def configure_logging(level: int = logging.INFO) -> None:
+def is_timing_enabled() -> bool:
+    """Return whether timing diagnostics and logging are enabled."""
+    return _enabled
+
+
+def configure_logging(level: int = logging.INFO, verbose: bool = True) -> None:
     """Send ``fit_parser`` logs to the console and ``timing.log`` (overwritten each run).
 
     Safe to call more than once; handlers are only added the first time.
@@ -51,8 +57,14 @@ def configure_logging(level: int = logging.INFO) -> None:
     Args:
         level: Minimum level to record (INFO shows every stage, WARNING only
             the slow ones).
+        verbose: If False, timing diagnostics and loggers remain disabled.
     """
-    global _dump_stream
+    global _dump_stream, _enabled
+    if not verbose:
+        _enabled = False
+        return
+
+    _enabled = True
     if logger.handlers:
         return
 
@@ -71,6 +83,9 @@ def configure_logging(level: int = logging.INFO) -> None:
 class StageTimer:
     """Logs the duration of each stage of processing one file.
 
+    When timing logging is disabled (the default unless ``verbose=True`` is configured),
+    this is a lightweight no-op.
+
     Call :meth:`lap` at the end of every stage; it reports the time since the
     previous lap (or since creation). Call :meth:`finish` when the file is done.
 
@@ -83,9 +98,13 @@ class StageTimer:
 
     def __init__(self, label: str, watch_hangs: bool = False) -> None:
         self.label = label
-        self._watching = watch_hangs
+        self._enabled = _enabled
+        self._watching = watch_hangs and self._enabled
+        if not self._enabled:
+            return
+
         self._started = self._last = time.perf_counter()
-        if watch_hangs:
+        if self._watching:
             faulthandler.dump_traceback_later(
                 STACK_DUMP_INTERVAL_SECONDS, repeat=True, file=_dump_stream or sys.stderr
             )
@@ -101,6 +120,9 @@ class StageTimer:
         Returns:
             float: Seconds since the previous lap.
         """
+        if not self._enabled:
+            return 0.0
+
         now = time.perf_counter()
         elapsed = now - self._last
         self._last = now
@@ -115,6 +137,9 @@ class StageTimer:
         Args:
             outcome: Short note on how the file ended (e.g. ``"skipped"``).
         """
+        if not self._enabled:
+            return
+
         if self._watching:
             faulthandler.cancel_dump_traceback_later()
             self._watching = False
