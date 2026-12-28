@@ -1,7 +1,7 @@
 """Round-trip DB tests for the parameterized insert path (:mod:`db_insert`).
 
-Marked ``@pytest.mark.db`` so the whole module auto-skips when ``DB_UI_LOCAL``
-is unset (see ``conftest.pytest_collection_modifyitems``). When a database is
+Marked ``@pytest.mark.db`` so the whole module auto-skips when ``DATABASE_URL``
+and ``DB_UI_LOCAL`` are unset (see ``conftest.pytest_collection_modifyitems``). When a database is
 configured, each test builds an isolated throwaway schema, inserts through the
 real ``db_insert`` functions, reads the rows back, and drops the schema.
 
@@ -108,7 +108,7 @@ CREATE TABLE file_id (
 @pytest.fixture
 def conn() -> Iterator[psycopg.Connection]:
     """Yield a connection scoped to a fresh throwaway schema, then drop it."""
-    database_url = os.environ["DB_UI_LOCAL"]
+    database_url = os.environ.get("DATABASE_URL") or os.environ["DB_UI_LOCAL"]
     schema = f"fitparser_test_{uuid.uuid4().hex[:8]}"
     connection = psycopg.connect(database_url)
     try:

@@ -49,20 +49,27 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root (see `.env.example`):
 
 ```env
-CONN_STRING="postgresql://user_name:password@host_name:port/database_name"
+DATABASE_URL="postgresql://user_name:password@host_name:port/database_name?sslmode=require"
+# DB_UI_LOCAL is also supported as a fallback for existing local setups.
 SCHEMA=your_schema
 FIT_DIR=/path/to/your/fit/files/
 ```
 
 > **Note:** `FIT_DIR` must end with a trailing slash.
 
-Initialize the database:
+Initialize the database (creates tables, `pg_trgm`, FK indexes, and `calendar_app` / `fit_parser` roles on the active `search_path` schema):
 
 ```bash
-psql -d your_database -f schema_garmin_data.sql
+PGOPTIONS="-c search_path=your_schema,public" psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f schema_garmin_data.sql
+```
+
+Or run the migration runner (which applies `migrations/*.sql`, optionally runs `schema_garmin_data.sql` with `--init-schema`, configures read-only comparison schemas, and verifies permissions):
+
+```bash
+python3 run_migrations.py --init-schema --schema your_schema
 ```
 
 ## Usage
@@ -85,6 +92,7 @@ python3 parse_fit_garmin_connect.py -c
   ```bash
   python3 parse_fit_garmin_connect.py -c -n
   ```
+- Pass `--schema <name>` to target a specific PostgreSQL schema without editing `.env`.
 - Pass `--verbose` (or `-v`) to enable stage timing logs and hang watchdog diagnostics (`timing.log`).
 
 ### Original files (`.fit` only)
@@ -104,6 +112,7 @@ python3 parse_fit_watch.py -c
   ```bash
   python3 parse_fit_watch.py -c -n
   ```
+- Pass `--schema <name>` to target a specific PostgreSQL schema without editing `.env`.
 - Pass `--verbose` (or `-v`) to enable stage timing logs and hang watchdog diagnostics (`timing.log`).
 
 ## Development
@@ -126,7 +135,7 @@ compares every produced DataFrame against a committed **golden baseline**
 (`tests/baseline/`) with `pandas.testing.assert_frame_equal`, so any change that
 alters decoded output fails fast. Tests do **not** require a database —
 DB round-trip tests are marked `@pytest.mark.db` and skip automatically when
-`CONN_STRING` is unset.
+both `DATABASE_URL` and `DB_UI_LOCAL` are unset.
 
 If you intentionally change decoded output, regenerate the baseline:
 

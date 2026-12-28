@@ -9,6 +9,7 @@ import re
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any
+from urllib.parse import urlparse
 
 import fitdecode
 import numpy as np
@@ -16,6 +17,7 @@ import pandas as pd
 import psycopg
 from dateutil import parser
 from dotenv import load_dotenv
+from psycopg import sql as psycopg_sql
 
 from timing_log import StageTimer, is_timing_enabled
 
@@ -774,19 +776,60 @@ def get_dataframes(
     return lap_df, record_df, file_id_df, activity_df, session_df, length_df, event_df
 
 
-def get_conn() -> psycopg.Connection:
+def resolve_database_url() -> str:
+    """Resolve the PostgreSQL connection string from ``DATABASE_URL`` or ``DB_UI_LOCAL``."""
+    load_dotenv()
+    database_url = (os.getenv("DATABASE_URL") or os.getenv("DB_UI_LOCAL") or "").strip()
+    if not database_url:
+        raise RuntimeError(
+            "Neither DATABASE_URL nor DB_UI_LOCAL is set in the environment or .env"
+        )
+    return database_url
+
+
+def connect_kwargs_for_url(database_url: str) -> dict[str, str]:
+    """Return TLS connect kwargs for remote hosts unless already configured."""
+    if "sslmode=" in database_url:
+        return {}
+    if os.getenv("DB_SSL", "").strip().lower() == "false":
+        return {}
+    hostname = (urlparse(database_url).hostname or "").lower()
+    if hostname and hostname not in ("localhost", "127.0.0.1", "::1"):
+        return {"sslmode": "require"}
+    return {}
+
+
+def get_conn(schema: str | None = None) -> psycopg.Connection:
     """
-    Connects to DB_UI_LOCAL environment variable. Needs to be set up in the project folder. Must have SCHEMA set up in the .env file as well.
+    Connect to PostgreSQL using ``DATABASE_URL`` (falling back to ``DB_UI_LOCAL``)
+    and set ``search_path`` to the target schema plus ``public``.
+
+    Args:
+        schema (str, optional): Target schema name. Defaults to ``SCHEMA`` env var
+            or ``"public"``.
 
     Returns:
-        postgres.Cursor: postgres cursor
+        psycopg.Connection: Open PostgreSQL connection.
     """
+    database_url = resolve_database_url()
+    connect_kwargs = connect_kwargs_for_url(database_url)
+    target_schema = (schema or os.getenv("SCHEMA") or "public").strip()
 
-    load_dotenv()
-    database_url = os.getenv("DB_UI_LOCAL")
-    schema = os.getenv("SCHEMA")
-
-    conn = psycopg.connect(database_url, options=f"-c search_path={schema}")
+    sslmode = connect_kwargs.get("sslmode")
+    conn = (
+        psycopg.connect(database_url, sslmode=sslmode)
+        if sslmode
+        else psycopg.connect(database_url)
+    )
+    # Set search_path post-connect (compatible with pooled endpoints) and commit
+    # so a subsequent rollback never resets search_path.
+    with conn.cursor() as cur:
+        cur.execute(
+            psycopg_sql.SQL("SET search_path TO {}, public").format(
+                psycopg_sql.Identifier(target_schema)
+            )
+        )
+    conn.commit()
     return conn
 
 

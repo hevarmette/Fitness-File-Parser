@@ -72,7 +72,12 @@ def reverse_geocode(lat: float, lon: float) -> tuple[str | None, str | None]:
         response = requests.get(
             url,
             params=params,
-            headers={"User-Agent": "fit-parser"},
+            headers={
+                "User-Agent": os.getenv(
+                    "NOMINATIM_USER_AGENT",
+                    "ActivityCalendarFitParser/1.0 (https://calendar.yourdomain.com)",
+                )
+            },
             timeout=5,
         )
         response.raise_for_status()
@@ -237,6 +242,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Enable verbose timing logs and hang watchdog diagnostics.",
     )
+    parser.add_argument(
+        "--schema",
+        default=None,
+        help="Target PostgreSQL schema (overrides SCHEMA env var).",
+    )
     args = parser.parse_args()
     configure_logging(verbose=args.verbose)
 
@@ -244,156 +254,162 @@ if __name__ == "__main__":
     CHECK_DB_FOR_EXISTING = args.check_existing
 
     raw_dir = os.getenv("FIT_DIR")
+    if not raw_dir:
+        raise RuntimeError("FIT_DIR is not set in the environment or .env")
     dir = os.path.expandvars(raw_dir)
     file_extension = ".fit"
 
     # Connect exactly once per run. `conn` is module-global so insert_or_fallback
     # (which reads the module-level `conn`) uses this same connection.
-    conn = get_conn()
+    conn = get_conn(schema=args.schema)
+    try:
+        # Get all watch .fit files in the directory
+        files = [f for f in listdir(dir) if isfile(join(dir, f)) and is_watch_filename(f)]
 
-    # Get all watch .fit files in the directory
-    files = [f for f in listdir(dir) if isfile(join(dir, f)) and is_watch_filename(f)]
+        existing_file_ids: set[FileIdKey] | None = None
+        if CHECK_DB_FOR_EXISTING:
+            existing_file_ids = get_existing_file_ids(conn)
+            filtered_files = files
+        else:
+            after_date = get_after_date(conn)
+            today = datetime.now(timezone.utc)
+            filtered_files = [
+                f for f in files if after_date < extract_date_from_filename_watch(f) <= today
+            ]
 
-    existing_file_ids: set[FileIdKey] | None = None
-    if CHECK_DB_FOR_EXISTING:
-        existing_file_ids = get_existing_file_ids(conn)
-        filtered_files = files
-    else:
-        after_date = get_after_date(conn)
-        today = datetime.now(timezone.utc)
-        filtered_files = [
-            f for f in files if after_date < extract_date_from_filename_watch(f) <= today
-        ]
-
-    if args.dry_run:
-        print(f"\n[DRY RUN] Evaluating {len(filtered_files)} file(s)...")
-        would_parse = []
-        for file in filtered_files:
-            fname = dir + file
-            if CHECK_DB_FOR_EXISTING:
-                key = peek_file_id_key(fname)
-                if existing_file_ids is not None and key in existing_file_ids:
-                    print(f"[SKIP] {file}: file_id already exists in database.")
+        if args.dry_run:
+            print(f"\n[DRY RUN] Evaluating {len(filtered_files)} file(s)...")
+            would_parse = []
+            for file in filtered_files:
+                fname = join(dir, file)
+                if CHECK_DB_FOR_EXISTING:
+                    key = peek_file_id_key(fname)
+                    if existing_file_ids is not None and key in existing_file_ids:
+                        print(f"[SKIP] {file}: file_id already exists in database.")
+                    else:
+                        print(f"[WOULD PARSE] {file}")
+                        would_parse.append(file)
+                        if existing_file_ids is not None and key is not None:
+                            existing_file_ids.add(key)
                 else:
                     print(f"[WOULD PARSE] {file}")
                     would_parse.append(file)
-                    if existing_file_ids is not None and key is not None:
-                        existing_file_ids.add(key)
+
+            print("\n[DRY RUN SUMMARY]")
+            print(f"Total files evaluated: {len(filtered_files)}")
+            print(f"Files that would be parsed: {len(would_parse)}")
+            print(f"Files that would be skipped: {len(filtered_files) - len(would_parse)}")
+            sys.exit(0)
+
+        # Process each file individually
+        fallback_id = 1000000000
+        for file in filtered_files:
+            fname = join(dir, file)
+            # Per-stage timing + hang watchdog for this file (see timing_log.py).
+            timer = StageTimer(file, watch_hangs=True)
+
+            # Parse FIT file into DataFrames (or stop after the file_id header frame
+            # if CHECK_DB_FOR_EXISTING is True and the file_id already exists in the DB).
+            lap_df, record_df, file_id_df, activity_df, session_df, length_df, event_df = (
+                get_dataframes(fname, existing_file_ids=existing_file_ids)
+            )
+            timer.lap("decode total (get_dataframes)")
+
+            if activity_df.empty:
+                print(f"[SKIP] {file}: file_id already exists in database.")
+                timer.finish("skipped: file_id already in database")
+                continue
+
+            # Pre-process Activity DF:
+            # Aggregate totals from Session DF and generate a descriptive name
+            # the following only works with one activity per activity_df and therefore one activity in session_df
+            activity_df.loc[0, "adjusted_distance"] = session_df["total_distance"].sum()
+            activity_df.loc[0, "adjusted_duration"] = session_df["total_timer_time"].sum()
+            activity_df.loc[0, "activity_name"] = build_default_activity_name(
+                session_df, activity_df
+            )
+            # Feel / effort the user entered on the watch (None if skipped -> NULL in the DB).
+            # Only assigned when present so the columns stay absent otherwise.
+            if activity_df.attrs.get("workout_feel") is not None:
+                activity_df.loc[0, "workout_feel"] = activity_df.attrs["workout_feel"]
+            if activity_df.attrs.get("workout_rpe") is not None:
+                activity_df.loc[0, "effort"] = activity_df.attrs["workout_rpe"]
+            timer.lap("activity name (may reverse geocode)")
+
+            # ---------------------------
+            # Insert ACTIVITY first
+            # ---------------------------
+            # We insert Activity first to generate the Foreign Key (activity_id) needed for other tables
+            print("Inserting activity...")
+
+            new_activity_id = db_insert_dataframe(activity_df, "activity", conn, return_id=True)
+            timer.lap("insert activity")
+            # NOTE: This line forces the fallback logic regardless of success.
+            # new_activity_id = None
+
+            if new_activity_id is None:
+                # ------------------------------------------
+                # DB FAILED → FALLBACK FOR *ALL* TABLES
+                # ------------------------------------------
+                # If the main activity cannot be created in the DB, we cannot insert
+                # child records (laps, records, etc.) due to FK constraints.
+                # We dump everything to SQL files instead.
+                print("Activity insert failed. Falling back to SQL files for all tables...")
+
+                # Use fallback id from before the for loop. Therefore, cannot use these files for the db yet
+                activity_df["activity_id"] = fallback_id
+
+                # ensure other tables also use 0
+                apply_activity_id_to_dfs(
+                    fallback_id,
+                    [file_id_df, lap_df, record_df, session_df, length_df, event_df],
+                )
+
+                # write all tables to SQL files
+                write_sql_statement_to_file(activity_df, "activity")
+                write_sql_statement_to_file(file_id_df, "file_id")
+                write_sql_statement_to_file(lap_df, "lap")
+                write_sql_statement_to_file(record_df, "record")
+                write_sql_statement_to_file(session_df, "session")
+                write_sql_statement_to_file(length_df, "length")
+                write_sql_statement_to_file(event_df, "event")
+                timer.lap("write SQL files (all tables)")
+
+                print("Skipped DB inserts for this file due to activity failure.\n")
+                fallback_id += 1
+
             else:
-                print(f"[WOULD PARSE] {file}")
-                would_parse.append(file)
+                # ---------------------------
+                # Apply activity_id
+                # ---------------------------
+                # If Activity insert succeeded, propagate the new ID to all child DataFrames
+                apply_activity_id_to_dfs(
+                    new_activity_id,
+                    [file_id_df, lap_df, record_df, session_df, length_df, event_df],
+                )
 
-        print("\n[DRY RUN SUMMARY]")
-        print(f"Total files evaluated: {len(filtered_files)}")
-        print(f"Files that would be parsed: {len(would_parse)}")
-        print(f"Files that would be skipped: {len(filtered_files) - len(would_parse)}")
-        sys.exit(0)
+                # ---------------------------
+                # Insert OTHER tables
+                # ---------------------------
+                # Attempt DB insert for children, falling back to SQL file individually if needed
+                insert_or_fallback(file_id_df, "file_id")
+                timer.lap("insert file_id", rows=len(file_id_df))
+                insert_or_fallback(lap_df, "lap")
+                timer.lap("insert lap", rows=len(lap_df))
+                insert_or_fallback(record_df, "record")
+                timer.lap("insert record", rows=len(record_df))
+                insert_or_fallback(session_df, "session")
+                timer.lap("insert session", rows=len(session_df))
+                insert_or_fallback(length_df, "length")
+                timer.lap("insert length", rows=len(length_df))
+                insert_or_fallback(event_df, "event")
+                timer.lap("insert event", rows=len(event_df))
+                # NOTE: session parser is using float definitions right now
+                if existing_file_ids is not None:
+                    file_key = file_id_df_to_key(file_id_df)
+                    if file_key is not None:
+                        existing_file_ids.add(file_key)
 
-    # Process each file individually
-    fallback_id = 1000000000
-    for file in filtered_files:
-        fname = dir + file
-        # Per-stage timing + hang watchdog for this file (see timing_log.py).
-        timer = StageTimer(file, watch_hangs=True)
-
-        # Parse FIT file into DataFrames (or stop after the file_id header frame
-        # if CHECK_DB_FOR_EXISTING is True and the file_id already exists in the DB).
-        lap_df, record_df, file_id_df, activity_df, session_df, length_df, event_df = (
-            get_dataframes(fname, existing_file_ids=existing_file_ids)
-        )
-        timer.lap("decode total (get_dataframes)")
-
-        if activity_df.empty:
-            print(f"[SKIP] {file}: file_id already exists in database.")
-            timer.finish("skipped: file_id already in database")
-            continue
-
-        # Pre-process Activity DF:
-        # Aggregate totals from Session DF and generate a descriptive name
-        # the following only works with one activity per activity_df and therefore one activity in session_df
-        activity_df.loc[0, "adjusted_distance"] = session_df["total_distance"].sum()
-        activity_df.loc[0, "adjusted_duration"] = session_df["total_timer_time"].sum()
-        activity_df.loc[0, "activity_name"] = build_default_activity_name(session_df, activity_df)
-        # Feel / effort the user entered on the watch (None if skipped -> NULL in the DB).
-        # Only assigned when present so the columns stay absent otherwise.
-        if activity_df.attrs.get("workout_feel") is not None:
-            activity_df.loc[0, "workout_feel"] = activity_df.attrs["workout_feel"]
-        if activity_df.attrs.get("workout_rpe") is not None:
-            activity_df.loc[0, "effort"] = activity_df.attrs["workout_rpe"]
-        timer.lap("activity name (may reverse geocode)")
-
-        # ---------------------------
-        # Insert ACTIVITY first
-        # ---------------------------
-        # We insert Activity first to generate the Foreign Key (activity_id) needed for other tables
-        print("Inserting activity...")
-
-        new_activity_id = db_insert_dataframe(activity_df, "activity", conn, return_id=True)
-        timer.lap("insert activity")
-        # NOTE: This line forces the fallback logic regardless of success.
-        # new_activity_id = None
-
-        if new_activity_id is None:
-            # ------------------------------------------
-            # DB FAILED → FALLBACK FOR *ALL* TABLES
-            # ------------------------------------------
-            # If the main activity cannot be created in the DB, we cannot insert
-            # child records (laps, records, etc.) due to FK constraints.
-            # We dump everything to SQL files instead.
-            print("Activity insert failed. Falling back to SQL files for all tables...")
-
-            # Use fallback id from before the for loop. Therefore, cannot use these files for the db yet
-            activity_df["activity_id"] = fallback_id
-
-            # ensure other tables also use 0
-            apply_activity_id_to_dfs(
-                fallback_id,
-                [file_id_df, lap_df, record_df, session_df, length_df, event_df],
-            )
-
-            # write all tables to SQL files
-            write_sql_statement_to_file(activity_df, "activity")
-            write_sql_statement_to_file(file_id_df, "file_id")
-            write_sql_statement_to_file(lap_df, "lap")
-            write_sql_statement_to_file(record_df, "record")
-            write_sql_statement_to_file(session_df, "session")
-            write_sql_statement_to_file(length_df, "length")
-            write_sql_statement_to_file(event_df, "event")
-            timer.lap("write SQL files (all tables)")
-
-            print("Skipped DB inserts for this file due to activity failure.\n")
-            fallback_id += 1
-
-        else:
-            # ---------------------------
-            # Apply activity_id
-            # ---------------------------
-            # If Activity insert succeeded, propagate the new ID to all child DataFrames
-            apply_activity_id_to_dfs(
-                new_activity_id,
-                [file_id_df, lap_df, record_df, session_df, length_df, event_df],
-            )
-
-            # ---------------------------
-            # Insert OTHER tables
-            # ---------------------------
-            # Attempt DB insert for children, falling back to SQL file individually if needed
-            insert_or_fallback(file_id_df, "file_id")
-            timer.lap("insert file_id", rows=len(file_id_df))
-            insert_or_fallback(lap_df, "lap")
-            timer.lap("insert lap", rows=len(lap_df))
-            insert_or_fallback(record_df, "record")
-            timer.lap("insert record", rows=len(record_df))
-            insert_or_fallback(session_df, "session")
-            timer.lap("insert session", rows=len(session_df))
-            insert_or_fallback(length_df, "length")
-            timer.lap("insert length", rows=len(length_df))
-            insert_or_fallback(event_df, "event")
-            timer.lap("insert event", rows=len(event_df))
-            # NOTE: session parser is using float definitions right now
-            if existing_file_ids is not None:
-                file_key = file_id_df_to_key(file_id_df)
-                if file_key is not None:
-                    existing_file_ids.add(file_key)
-
-        timer.finish()
+            timer.finish()
+    finally:
+        conn.close()

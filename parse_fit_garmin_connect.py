@@ -109,6 +109,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Enable verbose timing logs and hang watchdog diagnostics.",
     )
+    parser.add_argument(
+        "--schema",
+        default=None,
+        help="Target PostgreSQL schema (overrides SCHEMA env var).",
+    )
     args = parser.parse_args()
     configure_logging(verbose=args.verbose)
 
@@ -118,7 +123,7 @@ if __name__ == "__main__":
     CHECK_DB_FOR_EXISTING = args.check_existing
     existing_ids: set[int] = set()
     if not ONLY_WRITE_FILE:
-        conn = get_conn()
+        conn = get_conn(schema=args.schema)
         if CHECK_DB_FOR_EXISTING:
             existing_ids = get_existing_activity_ids(conn)
         else:
@@ -128,96 +133,103 @@ if __name__ == "__main__":
         conn = None
         after_date = datetime(2021, 3, 1, 0, 0, 0, tzinfo=timezone.utc)
         print(after_date)
-    # Directory to read .fit and .json_summary files from
-    load_dotenv()
-    # FIT_DIR needs to be in .env file
-    raw_dir = os.getenv("FIT_DIR")
-    dir = os.path.expandvars(raw_dir)
-    file_extension = ".fit"
 
-    # Optional to only insert files between a certain date
-    today = datetime.now(ZoneInfo("America/Chicago"))  # .date()
+    try:
+        # Directory to read .fit and .json_summary files from
+        load_dotenv()
+        # FIT_DIR needs to be in .env file
+        raw_dir = os.getenv("FIT_DIR")
+        if not raw_dir:
+            raise RuntimeError("FIT_DIR is not set in the environment or .env")
+        dir = os.path.expandvars(raw_dir)
+        file_extension = ".fit"
 
-    # Get all Garmin Connect .fit files in the directory
-    files = [f for f in listdir(dir) if isfile(join(dir, f)) and is_connect_filename(f)]
+        # Optional to only insert files between a certain date
+        today = datetime.now(ZoneInfo("America/Chicago"))  # .date()
 
-    filtered_files = []
-    if not ONLY_WRITE_FILE and CHECK_DB_FOR_EXISTING:
-        for f in files:
-            file_activity_id = get_user_activity_details(f)
-            if file_activity_id is not None and int(file_activity_id) not in existing_ids:
-                filtered_files.append(f)
-            else:
-                print(f"[SKIP] {f}: activity_id {file_activity_id} already exists in database.")
-    else:
-        filtered_files = [
-            f for f in files if after_date < extract_date_from_filename_connect(f) <= today
-        ]
+        # Get all Garmin Connect .fit files in the directory
+        files = [f for f in listdir(dir) if isfile(join(dir, f)) and is_connect_filename(f)]
 
-    if args.dry_run:
-        print("\n[DRY RUN SUMMARY]")
-        print(f"Total files evaluated: {len(files)}")
-        print(f"Files that would be parsed: {len(filtered_files)}")
-        print(f"Files that would be skipped: {len(files) - len(filtered_files)}")
-        for f in filtered_files:
-            file_act_id = get_user_activity_details(f)
-            print(f"  [WOULD PARSE] {f} (activity_id: {file_act_id})")
-        sys.exit(0)
+        filtered_files = []
+        if not ONLY_WRITE_FILE and CHECK_DB_FOR_EXISTING:
+            for f in files:
+                file_activity_id = get_user_activity_details(f)
+                if file_activity_id is not None and int(file_activity_id) not in existing_ids:
+                    filtered_files.append(f)
+                else:
+                    print(f"[SKIP] {f}: activity_id {file_activity_id} already exists in database.")
+        else:
+            filtered_files = [
+                f for f in files if after_date < extract_date_from_filename_connect(f) <= today
+            ]
 
-    errors = []
+        if args.dry_run:
+            print("\n[DRY RUN SUMMARY]")
+            print(f"Total files evaluated: {len(files)}")
+            print(f"Files that would be parsed: {len(filtered_files)}")
+            print(f"Files that would be skipped: {len(files) - len(filtered_files)}")
+            for f in filtered_files:
+                file_act_id = get_user_activity_details(f)
+                print(f"  [WOULD PARSE] {f} (activity_id: {file_act_id})")
+            sys.exit(0)
 
-    # this can be changed to the files list to insert every activity
-    for file in filtered_files:
-        fname = dir + file
-        json_file = fname.replace(file_extension, "_summary.json")
+        errors = []
 
-        activity_id = get_user_activity_details(fname)
-        # Per-stage timing + hang watchdog for this file (see timing_log.py).
-        timer = StageTimer(file, watch_hangs=True)
+        # this can be changed to the files list to insert every activity
+        for file in filtered_files:
+            fname = join(dir, file)
+            json_file = fname.replace(file_extension, "_summary.json")
 
-        try:
-            # this will only fail if activity_df fails
-            (
-                lap_df,
-                record_df,
-                file_id_df,
-                activity_df,
-                session_df,
-                length_df,
-                event_df,
-            ) = get_dataframes(fname, activity_id)
-            timer.lap("decode total (get_dataframes)")
+            activity_id = get_user_activity_details(fname)
+            # Per-stage timing + hang watchdog for this file (see timing_log.py).
+            timer = StageTimer(file, watch_hangs=True)
 
-        except Exception as e:
-            # if getting an activity fails, then we skip the rest of the information,
-            # because activity is the main table with the primary key, activity_id
-            # we want to save errors to a log file and continue with other activities
-            print(f"[ERROR] Skipping file {activity_id}. Reason: {e}")
-            log_file_path = os.path.join(os.path.dirname(__file__), "errors.txt")
-            with open(log_file_path, "a") as log_file:
-                log_file.write(f"\n{activity_id} - SKIPPED FILE: {e}")
-            timer.finish("skipped: decode failed")
-            continue  # move to next file
+            try:
+                # this will only fail if activity_df fails
+                (
+                    lap_df,
+                    record_df,
+                    file_id_df,
+                    activity_df,
+                    session_df,
+                    length_df,
+                    event_df,
+                ) = get_dataframes(fname, activity_id)
+                timer.lap("decode total (get_dataframes)")
 
-        # Gets metadata from json file. Such as activity name, description, and adjusted metrics
-        json_info_df = pd.DataFrame(get_json_info(json_file), index=[0])
-        activity_df_fixed = pd.concat([activity_df, json_info_df], axis=1)
-        timer.lap("read summary json")
+            except Exception as e:
+                # if getting an activity fails, then we skip the rest of the information,
+                # because activity is the main table with the primary key, activity_id
+                # we want to save errors to a log file and continue with other activities
+                print(f"[ERROR] Skipping file {activity_id}. Reason: {e}")
+                log_file_path = os.path.join(os.path.dirname(__file__), "errors.txt")
+                with open(log_file_path, "a") as log_file:
+                    log_file.write(f"\n{activity_id} - SKIPPED FILE: {e}")
+                timer.finish("skipped: decode failed")
+                continue  # move to next file
 
-        # save to db or write to file
-        print(f"Loading activity {activity_id} . . .")
-        for table_name, table_df in (
-            ("activity", activity_df_fixed),
-            ("file_id", file_id_df),
-            ("lap", lap_df),
-            ("record", record_df),
-            ("session", session_df),
-            ("length", length_df),
-            ("event", event_df),
-        ):
-            insert_or_fallback(table_df, table_name, ONLY_WRITE_FILE, conn)
-            timer.lap(f"insert {table_name}", rows=len(table_df))
-        if not ONLY_WRITE_FILE and CHECK_DB_FOR_EXISTING and activity_id is not None:
-            existing_ids.add(int(activity_id))
-        timer.finish()
-    print("Done")
+            # Gets metadata from json file. Such as activity name, description, and adjusted metrics
+            json_info_df = pd.DataFrame(get_json_info(json_file), index=[0])
+            activity_df_fixed = pd.concat([activity_df, json_info_df], axis=1)
+            timer.lap("read summary json")
+
+            # save to db or write to file
+            print(f"Loading activity {activity_id} . . .")
+            for table_name, table_df in (
+                ("activity", activity_df_fixed),
+                ("file_id", file_id_df),
+                ("lap", lap_df),
+                ("record", record_df),
+                ("session", session_df),
+                ("length", length_df),
+                ("event", event_df),
+            ):
+                insert_or_fallback(table_df, table_name, ONLY_WRITE_FILE, conn)
+                timer.lap(f"insert {table_name}", rows=len(table_df))
+            if not ONLY_WRITE_FILE and CHECK_DB_FOR_EXISTING and activity_id is not None:
+                existing_ids.add(int(activity_id))
+            timer.finish()
+        print("Done")
+    finally:
+        if conn is not None:
+            conn.close()

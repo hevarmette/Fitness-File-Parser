@@ -120,17 +120,19 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     """Auto-skip ``@pytest.mark.db`` tests when no database is configured.
 
     Decoder and SQL-writer tests never require a database; the ``db`` marker is
-    reserved for future round-trip tests (Wave 2). When the ``DB_UI_LOCAL``
-    environment variable is unset, any ``db``-marked test is skipped rather than
-    failing to connect.
+    reserved for future round-trip tests (Wave 2). When both ``DATABASE_URL``
+    and ``DB_UI_LOCAL`` environment variables are unset, any ``db``-marked test
+    is skipped rather than failing to connect.
 
     Args:
         config: The active pytest configuration (unused, required by the hook).
         items: Collected test items to (possibly) mark for skipping.
     """
-    if os.getenv("DB_UI_LOCAL"):
+    if os.getenv("DATABASE_URL") or os.getenv("DB_UI_LOCAL"):
         return
-    skip_db = pytest.mark.skip(reason="requires a live database; DB_UI_LOCAL is unset")
+    skip_db = pytest.mark.skip(
+        reason="requires a live database; DATABASE_URL and DB_UI_LOCAL are unset"
+    )
     for item in items:
         if "db" in item.keywords:
             item.add_marker(skip_db)
