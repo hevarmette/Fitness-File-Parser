@@ -1,0 +1,17 @@
+.git
+.venv
+venv
+__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.kiro
+.env
+*.fit
+*.sql
+!schema_garmin_data.sql
+!migrations/*.sql
+example activities
+secrets.toml
+error.txt
+timing.log

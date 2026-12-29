@@ -1,0 +1,13 @@
+{
+  "rule": [
+    {
+      "action": {
+        "type": "Delete"
+      },
+      "condition": {
+        "matchesPrefix": ["backups/"],
+        "numNewerVersions": 5
+      }
+    }
+  ]
+}

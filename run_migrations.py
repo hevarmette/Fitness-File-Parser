@@ -104,6 +104,21 @@ def apply_role_passwords(
     return updated
 
 
+def _has_table_priv(
+    cur: psycopg.Cursor[object],
+    role_name: str,
+    qualified_table: str,
+    privilege: str,
+) -> bool:
+    """Return True if ``role_name`` holds ``privilege`` on ``qualified_table``."""
+    cur.execute(
+        "SELECT has_table_privilege(%s, %s, %s)",
+        (role_name, qualified_table, privilege),
+    )
+    row = cur.fetchone()
+    return bool(row and row[0])
+
+
 def verify_database(
     conn: psycopg.Connection,
     primary_schema: str,
@@ -136,12 +151,20 @@ def verify_database(
 
         for role_name in ("calendar_app", "fit_parser"):
             cur.execute(
-                "SELECT rolcanlogin FROM pg_roles WHERE rolname = %s",
+                "SELECT rolcanlogin, rolinherit FROM pg_roles WHERE rolname = %s",
                 (role_name,),
             )
             row = cur.fetchone()
             if row is None or not row[0]:
                 errors.append(f"Role '{role_name}' does not exist with LOGIN.")
+            elif role_name == "calendar_app" and row[1]:
+                errors.append("Role 'calendar_app' must be NOINHERIT for per-schema isolation.")
+
+        cur.execute("SELECT to_regclass('public.user_schemas')")
+        if cur.fetchone() == (None,):
+            errors.append('Control table "public.user_schemas" does not exist.')
+        elif not _has_table_priv(cur, "calendar_app", "public.user_schemas", "SELECT"):
+            errors.append("calendar_app lacks SELECT privilege on public.user_schemas.")
 
         # Privilege checks on the activity table if present.
         for schema in all_schemas:
@@ -157,39 +180,72 @@ def verify_database(
                 continue
 
             qualified = f'"{schema}".activity'
+            role_name = f"calendar_app_{schema}"
+
+            cur.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", (role_name,))
+            if cur.fetchone() is None:
+                errors.append(f"Per-schema role '{role_name}' does not exist.")
+                continue
+
+            cur.execute("SELECT pg_has_role('calendar_app', %s, 'MEMBER')", (role_name,))
+            member_row = cur.fetchone()
+            if not member_row or not member_row[0]:
+                errors.append(f"Role 'calendar_app' is not a member of '{role_name}'.")
+
+            if _has_table_priv(cur, "calendar_app", qualified, "SELECT") or _has_table_priv(
+                cur, "calendar_app", qualified, "INSERT"
+            ):
+                errors.append(
+                    f"calendar_app still has direct privileges on '{schema}'.activity "
+                    "(expected NOINHERIT + SET LOCAL ROLE only)."
+                )
+
+            for target_schema in all_schemas:
+                target_qualified = f'"{target_schema}".activity'
+                cur.execute(
+                    """
+                    SELECT
+                        has_table_privilege(%s, %s, 'SELECT'),
+                        has_table_privilege(%s, %s, 'INSERT'),
+                        has_table_privilege(%s, %s, 'UPDATE'),
+                        has_table_privilege(%s, %s, 'DELETE')
+                    """,
+                    (
+                        role_name,
+                        target_qualified,
+                        role_name,
+                        target_qualified,
+                        role_name,
+                        target_qualified,
+                        role_name,
+                        target_qualified,
+                    ),
+                )
+                r_sel, r_ins, r_upd, r_del = cur.fetchone() or (False, False, False, False)
+                if target_schema == schema:
+                    if not (r_sel and r_ins and r_upd and r_del):
+                        errors.append(
+                            f"Role '{role_name}' lacks full read/write privileges on '{target_schema}'."
+                        )
+                else:
+                    if not r_sel:
+                        errors.append(
+                            f"Role '{role_name}' lacks SELECT privilege on comparison schema '{target_schema}'."
+                        )
+                    if r_ins or r_upd or r_del:
+                        errors.append(
+                            f"Role '{role_name}' has write privileges on read-only schema '{target_schema}'."
+                        )
+
             cur.execute(
                 """
                 SELECT
-                    has_table_privilege('calendar_app', %s, 'SELECT'),
-                    has_table_privilege('calendar_app', %s, 'INSERT'),
-                    has_table_privilege('calendar_app', %s, 'UPDATE'),
-                    has_table_privilege('calendar_app', %s, 'DELETE'),
                     has_table_privilege('fit_parser', %s, 'SELECT'),
                     has_table_privilege('fit_parser', %s, 'INSERT')
                 """,
-                (qualified, qualified, qualified, qualified, qualified, qualified),
+                (qualified, qualified),
             )
-            privs = cur.fetchone()
-            assert privs is not None
-            cal_sel, cal_ins, cal_upd, cal_del, fit_sel, fit_ins = privs
-
-            if schema == primary_schema:
-                if not (cal_sel and cal_ins and cal_upd and cal_del):
-                    errors.append(
-                        f"calendar_app lacks full read/write privileges on primary "
-                        f"schema '{schema}'."
-                    )
-            else:
-                if not cal_sel:
-                    errors.append(
-                        f"calendar_app lacks SELECT privilege on comparison schema '{schema}'."
-                    )
-                if cal_ins or cal_upd or cal_del:
-                    errors.append(
-                        f"calendar_app has write privileges on read-only comparison "
-                        f"schema '{schema}'."
-                    )
-
+            fit_sel, fit_ins = cur.fetchone() or (False, False)
             if not (fit_sel and fit_ins):
                 errors.append(f"fit_parser lacks SELECT/INSERT privileges on schema '{schema}'.")
 
@@ -220,6 +276,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         "--verify-only",
         action="store_true",
         help="Only verify extensions, indexes, roles, and privileges without mutating.",
+    )
+    parser.add_argument(
+        "--register-user",
+        action="append",
+        nargs=2,
+        metavar=("EMAIL", "SCHEMA"),
+        default=[],
+        help="Upsert an email -> primary_schema mapping in public.user_schemas (repeatable).",
     )
     parser.add_argument(
         "-n",
@@ -269,16 +333,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"  2. schema_garmin_data.sql on schema(s): {', '.join(all_schemas)}")
         print(f"  3. migrations/002_fk_indexes.sql on schema(s): {', '.join(all_schemas)}")
         print("  4. migrations/003_roles_and_grants.sql")
+        print("  5. migrations/004_user_schemas.sql")
+        if args.register_user:
+            regs = ", ".join(f"{e.strip().lower()} -> {s.strip().lower()}" for e, s in args.register_user)
+            print(f"     Register user(s): {regs}")
         pw_targets = [
             name
             for name, pw in (("calendar_app", cal_password), ("fit_parser", fit_password))
             if pw
         ]
         print(
-            "  5. Update role password(s): "
+            "  6. Update role password(s): "
             + (", ".join(pw_targets) if pw_targets else "(none — env vars unset)")
         )
-        print("  6. Verify extensions, FK indexes, roles, and privileges")
+        print("  7. Verify extensions, FK indexes, roles, and privileges")
         return 0
 
     connect_kwargs = connect_kwargs_for_url(database_url)
@@ -318,6 +386,33 @@ def main(argv: Sequence[str] | None = None) -> int:
                     (",".join(compare_schemas),),
                 )
             execute_sql_file(conn, MIGRATIONS_DIR / "003_roles_and_grants.sql")
+
+            if args.register_user:
+                execute_sql_file(conn, MIGRATIONS_DIR / "004_user_schemas.sql")
+                with conn.cursor() as cur:
+                    for raw_email, raw_schema in args.register_user:
+                        email = raw_email.strip().lower()
+                        user_schema = raw_schema.strip().lower()
+                        cur.execute(
+                            """
+                            INSERT INTO public.user_schemas (email, primary_schema)
+                            VALUES (%s, %s)
+                            ON CONFLICT (email) DO UPDATE SET primary_schema = EXCLUDED.primary_schema
+                            """,
+                            (email, user_schema),
+                        )
+                        print(f"Registered user mapping: {email} -> {user_schema}")
+
+            with conn.cursor() as cur:
+                cur.execute(
+                    "SELECT set_config('app.primary_schema', %s, true)",
+                    (primary_schema,),
+                )
+                cur.execute(
+                    "SELECT set_config('app.compare_schemas', %s, true)",
+                    (",".join(compare_schemas),),
+                )
+            execute_sql_file(conn, MIGRATIONS_DIR / "004_user_schemas.sql")
 
             updated_roles = apply_role_passwords(conn, cal_password, fit_password)
             conn.commit()
