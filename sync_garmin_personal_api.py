@@ -268,6 +268,20 @@ class GarminPersonalClient:
         return raw, ".fit"
 
 
+def ensure_open_conn(
+    conn: psycopg.Connection, schema: str | None
+) -> psycopg.Connection:
+    """Return ``conn`` if still healthy, otherwise open a fresh connection."""
+    if not getattr(conn, "closed", False) and not getattr(conn, "broken", False):
+        return conn
+    try:
+        conn.close()
+    except Exception:
+        pass
+    print("[DB RECONNECT] Connection closed/broken; opening a new PostgreSQL connection...")
+    return get_conn(schema=schema)
+
+
 def load_dataframe_to_postgres(df: pd.DataFrame, table: str, conn: psycopg.Connection) -> bool:
     """Insert a decoded DataFrame into PostgreSQL."""
     if df.empty:
@@ -512,25 +526,43 @@ def main() -> int:
         failed = 0
 
         def _run_in_dir(work_dir: Path) -> None:
-            nonlocal inserted, skipped, failed
+            nonlocal conn, inserted, skipped, failed
             work_dir.mkdir(parents=True, exist_ok=True)
             for idx, act in enumerate(to_load, start=1):
                 act_id = int(act["activityId"])
                 print(f"[{idx}/{len(to_load)}] Processing {act_id} ({act.get('activityName')})...")
-                try:
-                    if process_activity(
-                        client, conn, act, work_dir, existing_file_ids=existing_file_ids
-                    ):
-                        existing_ids.add(act_id)
-                        inserted += 1
-                    else:
-                        skipped += 1
-                except Exception as exc:
-                    failed += 1
-                    print(f"[ERROR] Activity {act_id} failed: {exc}")
-                    log_file_path = Path(__file__).with_name("errors.txt")
-                    with log_file_path.open("a", encoding="utf-8") as log_file:
-                        log_file.write(f"\n{act_id} - SKIPPED PERSONAL API ACTIVITY: {exc}")
+                for attempt in range(2):
+                    conn = ensure_open_conn(conn, args.schema)
+                    try:
+                        if process_activity(
+                            client, conn, act, work_dir, existing_file_ids=existing_file_ids
+                        ):
+                            existing_ids.add(act_id)
+                            inserted += 1
+                        else:
+                            skipped += 1
+                        break
+                    except psycopg.Error as exc:
+                        if attempt == 0 and (
+                            getattr(conn, "closed", False) or getattr(conn, "broken", False)
+                        ):
+                            print(
+                                f"[DB RECONNECT] Retrying activity {act_id} after DB disconnect: {exc}"
+                            )
+                            continue
+                        failed += 1
+                        print(f"[ERROR] Activity {act_id} failed: {exc}")
+                        log_file_path = Path(__file__).with_name("errors.txt")
+                        with log_file_path.open("a", encoding="utf-8") as log_file:
+                            log_file.write(f"\n{act_id} - SKIPPED PERSONAL API ACTIVITY: {exc}")
+                        break
+                    except Exception as exc:
+                        failed += 1
+                        print(f"[ERROR] Activity {act_id} failed: {exc}")
+                        log_file_path = Path(__file__).with_name("errors.txt")
+                        with log_file_path.open("a", encoding="utf-8") as log_file:
+                            log_file.write(f"\n{act_id} - SKIPPED PERSONAL API ACTIVITY: {exc}")
+                        break
 
         if args.out_dir is not None:
             _run_in_dir(args.out_dir)

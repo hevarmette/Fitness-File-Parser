@@ -1,6 +1,27 @@
 from datetime import datetime, timezone
 
-from sync_garmin_personal_api import is_existing_activity, parse_gmt_second
+import sync_garmin_personal_api as sync_mod
+from sync_garmin_personal_api import ensure_open_conn, is_existing_activity, parse_gmt_second
+
+
+def test_ensure_open_conn_reconnects_when_closed(monkeypatch):
+    class FakeConn:
+        def __init__(self, closed=False, broken=False):
+            self.closed = closed
+            self.broken = broken
+            self.close_called = False
+
+        def close(self):
+            self.close_called = True
+
+    healthy = FakeConn(closed=False, broken=False)
+    assert ensure_open_conn(healthy, "ado") is healthy
+
+    dead = FakeConn(closed=True, broken=True)
+    replacement = FakeConn()
+    monkeypatch.setattr(sync_mod, "get_conn", lambda schema=None: replacement)
+    assert ensure_open_conn(dead, "ado") is replacement
+    assert dead.close_called is True
 
 
 def test_parse_gmt_second_normalizes_garmin_timestamps():
