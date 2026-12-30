@@ -28,6 +28,7 @@ import os
 import tempfile
 import time
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -38,10 +39,13 @@ from dotenv import load_dotenv
 
 from db_insert import insert_activity, insert_table
 from helpers import (
+    FileIdKey,
     get_conn,
     get_dataframes,
     get_existing_activity_ids,
+    get_existing_file_ids,
     get_json_info,
+    peek_file_id_key,
 )
 from timing_log import StageTimer, configure_logging
 
@@ -76,6 +80,51 @@ def resolve_api_key(api_key: str | None, api_key_file: Path | None) -> str:
             f"GARMIN_PERSONAL_API_KEY, or create {DEFAULT_API_KEY_FILE}."
         )
     return key
+
+
+def parse_gmt_second(raw: str | None) -> datetime | None:
+    """Parse Garmin Connect ``startTimeGMT`` into a UTC datetime truncated to seconds."""
+    if not raw:
+        return None
+    text = raw.strip().replace(" ", "T")
+    if text.endswith("Z"):
+        text = text[:-1] + "+00:00"
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).replace(microsecond=0)
+
+
+def get_existing_session_start_times(conn: psycopg.Connection) -> set[datetime]:
+    """Return UTC start_time values (truncated to seconds) already in ``session``."""
+    with conn.cursor() as cur:
+        cur.execute(
+            "SELECT DISTINCT date_trunc('second', start_time AT TIME ZONE 'UTC') "
+            "FROM session WHERE start_time IS NOT NULL;"
+        )
+        result: set[datetime] = set()
+        for (dt,) in cur.fetchall():
+            if dt is not None:
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                result.add(dt.astimezone(timezone.utc).replace(microsecond=0))
+        return result
+
+
+def is_existing_activity(
+    activity_stub: dict[str, Any],
+    existing_ids: set[int],
+    existing_start_times: set[datetime],
+) -> bool:
+    """Return True if an API activity matches an existing DB activity by ID or startTimeGMT."""
+    act_id = int(activity_stub["activityId"])
+    if act_id in existing_ids:
+        return True
+    start_dt = parse_gmt_second(activity_stub.get("startTimeGMT"))
+    return start_dt is not None and start_dt in existing_start_times
 
 
 def format_connect_timestamp(start_time_gmt: str | None) -> str:
@@ -234,6 +283,7 @@ def process_activity(
     conn: psycopg.Connection,
     activity_stub: dict[str, Any],
     work_dir: Path,
+    existing_file_ids: set[FileIdKey] | None = None,
 ) -> bool:
     """Download, decode, and insert a single activity. Returns True if inserted.
 
@@ -244,7 +294,9 @@ def process_activity(
     activity_id = int(activity_stub["activityId"])
     timer = StageTimer(str(activity_id), watch_hangs=True)
     try:
-        return _process_activity(client, conn, activity_stub, work_dir, timer)
+        return _process_activity(
+            client, conn, activity_stub, work_dir, timer, existing_file_ids
+        )
     except Exception:
         timer.finish("failed")
         raise
@@ -256,6 +308,7 @@ def _process_activity(
     activity_stub: dict[str, Any],
     work_dir: Path,
     timer: StageTimer,
+    existing_file_ids: set[FileIdKey] | None = None,
 ) -> bool:
     """Do the work for :func:`process_activity`; the caller owns the timer's cleanup."""
     activity_id = int(activity_stub["activityId"])
@@ -286,6 +339,13 @@ def _process_activity(
     fit_path = work_dir / f"{ts_prefix}_{activity_id}.fit"
     fit_path.write_bytes(fit_bytes)
     timer.lap("api download")
+
+    if existing_file_ids is not None:
+        file_key = peek_file_id_key(str(fit_path))
+        if file_key is not None and file_key in existing_file_ids:
+            print(f"[SKIP] {activity_id}: file_id already exists in database.")
+            timer.finish("skipped: file_id already in database")
+            return False
 
     (
         lap_df,
@@ -408,7 +468,12 @@ def main() -> int:
 
     try:
         existing_ids = get_existing_activity_ids(conn)
-        print(f"Found {len(existing_ids)} existing activities in target schema.")
+        existing_start_times = get_existing_session_start_times(conn)
+        existing_file_ids = get_existing_file_ids(conn)
+        print(
+            f"Found {len(existing_ids)} existing activities "
+            f"({len(existing_file_ids)} file_ids) in target schema."
+        )
 
         print("Authenticating with Garmin Connect Personal API...")
         client.authenticate()
@@ -419,8 +484,7 @@ def main() -> int:
 
         to_load: list[dict[str, Any]] = []
         for act in activities:
-            act_id = int(act["activityId"])
-            if act_id in existing_ids:
+            if is_existing_activity(act, existing_ids, existing_start_times):
                 if args.stop_on_existing:
                     break
                 continue
@@ -454,7 +518,9 @@ def main() -> int:
                 act_id = int(act["activityId"])
                 print(f"[{idx}/{len(to_load)}] Processing {act_id} ({act.get('activityName')})...")
                 try:
-                    if process_activity(client, conn, act, work_dir):
+                    if process_activity(
+                        client, conn, act, work_dir, existing_file_ids=existing_file_ids
+                    ):
                         existing_ids.add(act_id)
                         inserted += 1
                     else:
