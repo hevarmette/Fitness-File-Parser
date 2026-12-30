@@ -25,7 +25,6 @@ import argparse
 import io
 import json
 import os
-import sys
 import tempfile
 import time
 import zipfile
@@ -236,9 +235,30 @@ def process_activity(
     activity_stub: dict[str, Any],
     work_dir: Path,
 ) -> bool:
-    """Download, decode, and insert a single activity. Returns True if inserted."""
+    """Download, decode, and insert a single activity. Returns True if inserted.
+
+    Raises:
+        Exception: Whatever the download, decode, or insert step raised. The stage
+            timer (and its hang watchdog) is always closed before re-raising.
+    """
     activity_id = int(activity_stub["activityId"])
     timer = StageTimer(str(activity_id), watch_hangs=True)
+    try:
+        return _process_activity(client, conn, activity_stub, work_dir, timer)
+    except Exception:
+        timer.finish("failed")
+        raise
+
+
+def _process_activity(
+    client: GarminPersonalClient,
+    conn: psycopg.Connection,
+    activity_stub: dict[str, Any],
+    work_dir: Path,
+    timer: StageTimer,
+) -> bool:
+    """Do the work for :func:`process_activity`; the caller owns the timer's cleanup."""
+    activity_id = int(activity_stub["activityId"])
 
     summary = client.get_activity_summary(activity_id)
     start_gmt = (
@@ -279,6 +299,9 @@ def process_activity(
     timer.lap("decode total (get_dataframes)")
 
     json_info = get_json_info(str(summary_path))
+    if json_info is None:
+        # get_json_info prints the underlying error and returns None.
+        raise RuntimeError(f"Could not read summary JSON for activity {activity_id}")
     json_info_df = pd.DataFrame(json_info, index=[0])
     activity_df_fixed = pd.concat([activity_df, json_info_df], axis=1)
     timer.lap("read summary json")
@@ -340,7 +363,10 @@ def main() -> int:
         "--out-dir",
         type=Path,
         default=None,
-        help="Optional directory to keep downloaded .fit and _summary.json files (uses a temp dir if omitted).",
+        help=(
+            "Optional directory to keep downloaded .fit and _summary.json files "
+            "(uses a temp dir if omitted)."
+        ),
     )
     parser.add_argument(
         "--limit",
@@ -351,13 +377,19 @@ def main() -> int:
     parser.add_argument(
         "--stop-on-existing",
         action="store_true",
-        help="Stop once an existing activity_id is encountered (faster for periodic syncs after initial backfill).",
+        help=(
+            "Stop once an existing activity_id is encountered "
+            "(faster for periodic syncs after initial backfill)."
+        ),
     )
     parser.add_argument(
         "-n",
         "--dry-run",
         action="store_true",
-        help="Preview which activities would be downloaded and inserted without modifying the database.",
+        help=(
+            "Preview which activities would be downloaded and inserted "
+            "without modifying the database."
+        ),
     )
     parser.add_argument(
         "-v",
